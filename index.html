@@ -210,35 +210,8 @@
 
           <section id="main" aria-label="Main content">      <div class="post-wrapper">
   <div class="post-wrap left" data-aos="fade-up">
-      <a class="post-link" href="/2026/12/02/%E4%BE%9D%E8%B5%96%E9%97%AE%E9%A2%98/" aria-label="循环依赖问题" title="循环依赖问题"></a>
-    <div class="post-cover left">
-          <img data-src="/images/banner.webp" data-sizes="auto" alt="循环依赖问题" class="lazyload">
-    </div>
-    <div class="post-info">
-      <div class="post-meta">
-        <span><span class="icon-calendar"></span>2026-12-02</span>
-        <span><span class="icon-pencil"></span>595 字</span>
-        <span><span class="icon-clock"></span>3 分钟</span>
-      </div>
-      <h2 class="post-title">循环依赖问题</h2>
-      <article class="post-article">
-          循环依赖原版
-Spring 在启动过程中：
-创建和初始化 Spring Bean
-完成 ApplicationContext 刷新
-执行 CommandLineRunner.run() 注入 Bean
-
-
-
-1234567891011121314151617181920212223242526272829303132public void run(String... args) throws Exception &amp;#123;    // 1. 从 Spring 容器中获取所有 AbstractChainHandler 类型的 Bean    Map&amp;lt;String, AbstractCha
-      </article>
-    </div>
-  </div>
-</div>
-      <div class="post-wrapper">
-  <div class="post-wrap right" data-aos="fade-up">
       <a class="post-link" href="/2026/12/02/AI%20%E5%85%A5%E9%97%A8/" aria-label="AI 常识" title="AI 常识"></a>
-    <div class="post-cover right">
+    <div class="post-cover left">
           <img data-src="/images/banner.webp" data-sizes="auto" alt="AI 常识" class="lazyload">
     </div>
     <div class="post-info">
@@ -266,6 +239,33 @@ AI与大模型的关系
 机器学习内部包含多种学习范式：监督学习（需要标注数据）、无监督学习（从无标签数据中发现模式）、强化学习（通过与环境交互学习最优策略）
 
 深度学习：位于机器学习的核心位置。深度学习基于多层神经
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap right" data-aos="fade-up">
+      <a class="post-link" href="/2026/12/02/%E4%BE%9D%E8%B5%96%E9%97%AE%E9%A2%98/" aria-label="循环依赖问题" title="循环依赖问题"></a>
+    <div class="post-cover right">
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="循环依赖问题" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-02</span>
+        <span><span class="icon-pencil"></span>595 字</span>
+        <span><span class="icon-clock"></span>3 分钟</span>
+      </div>
+      <h2 class="post-title">循环依赖问题</h2>
+      <article class="post-article">
+          循环依赖原版
+Spring 在启动过程中：
+创建和初始化 Spring Bean
+完成 ApplicationContext 刷新
+执行 CommandLineRunner.run() 注入 Bean
+
+
+
+1234567891011121314151617181920212223242526272829303132public void run(String... args) throws Exception &amp;#123;    // 1. 从 Spring 容器中获取所有 AbstractChainHandler 类型的 Bean    Map&amp;lt;String, AbstractCha
       </article>
     </div>
   </div>
