@@ -1,0 +1,722 @@
+  <!DOCTYPE html>
+  <html lang="zh-CN"  data-theme-mode="auto">
+  <head>
+  <meta charset="utf-8">
+  
+  
+  
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_ex15nbittbh';window.REIMU_CONFIG.clipboard_tips = {"success":{"zh-CN":"复制成功 (*^▽^*)"},"fail":{"zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = '本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'http://example.com';window.REIMU_CONFIG.relative = '/';window.REIMU_CONFIG.dark_mode = {"button":true,"mode":"auto"};</script>
+  <title>
+    AI 常识 | 随缘更新
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_ex15nbittbh.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="/css/loader.css">
+
+    <meta name="description" content="智能核心要素 影响智能的三点核心要素： 算法：Transformer神经网络模型，模拟人类大脑神经元 海量数据 超级算力    AI概述  Artificial Intelligence，AI：计算机科学的一个广泛领域，目标是让机器具备类人的“智能“，包括自然语言处理（NLP）、计算机视觉、机器人技术、专家系统等等；具体实现手段多种多样，包括规则系统、符号逻辑、统计方法、机器学习等  AI与大模型">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 常识">
+<meta property="og:url" content="http://example.com/2026/12/02/AI%20%E5%85%A5%E9%97%A8/index.html">
+<meta property="og:site_name" content="随缘更新">
+<meta property="og:description" content="智能核心要素 影响智能的三点核心要素： 算法：Transformer神经网络模型，模拟人类大脑神经元 海量数据 超级算力    AI概述  Artificial Intelligence，AI：计算机科学的一个广泛领域，目标是让机器具备类人的“智能“，包括自然语言处理（NLP）、计算机视觉、机器人技术、专家系统等等；具体实现手段多种多样，包括规则系统、符号逻辑、统计方法、机器学习等  AI与大模型">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/img/c8e84e023a88e0256cddb4e32e38e8a7.png">
+<meta property="og:image" content="http://example.com/img/8017fdb6fc66ae5378844bca53373ede.png">
+<meta property="og:image" content="http://example.com/img/26cfd6c80d232cf60993ea8234c44e28.png">
+<meta property="og:image" content="http://example.com/img/b0d8948f5f5fa17a42b8ca58c61748fe.png">
+<meta property="article:published_time" content="2026-12-01T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-02T01:17:59.041Z">
+<meta property="article:author" content="Kenja">
+<meta property="article:tag" content="人工智能">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/img/c8e84e023a88e0256cddb4e32e38e8a7.png">
+    <link rel="alternate" href="/atom.xml" title="随缘更新" type="application/atom+xml">
+    <link rel="shortcut icon" href="/images/favicon.ico">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+    
+<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
+
+    
+<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.3/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+      <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate">
+          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg>
+      </div>
+      <div class="loading-word">少女祈祷中...</div>
+    </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script>
+<div id="copy-tooltip"></div>
+<div id="heatmap-tooltip"></div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation">
+        <a class="main-nav-link-wrap" href="/">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">首页</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/archives">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">归档</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/about">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">关于</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/friend">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">友链</span>
+        </a>
+    <a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation">
+      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS 订阅" aria-label="RSS 订阅" target="_blank"></a>
+  </nav>
+</div>
+<header id="header" aria-label="Site header">
+        <picture>
+        </picture>
+          <img  fetchpriority="high" src="/images/banner.webp" alt="AI 常识">
+  <div id="header-outer">
+    <div id="header-title">
+          <span id="logo">
+            <h1 data-aos="slide-up">AI 常识</h1>
+          </span>
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+        </h2>
+    </div>
+  </div>
+</header>
+
+        <div id="content" aria-label="Page content"  class="sidebar-right" >
+          <aside id="sidebar" aria-label="Sidebar">
+  <div class="sidebar-wrapper-container sticky">
+    
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+        <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%99%BA%E8%83%BD%E6%A0%B8%E5%BF%83%E8%A6%81%E7%B4%A0"><span class="toc-number">1.</span> <span class="toc-text">智能核心要素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#AI%E6%A6%82%E8%BF%B0"><span class="toc-number">2.</span> <span class="toc-text">AI概述</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#AI%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">2.1.</span> <span class="toc-text">AI与大模型的关系</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%8F%82%E6%95%B0"><span class="toc-number">3.</span> <span class="toc-text">大模型参数</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%82%E6%95%B0%EF%BC%9F"><span class="toc-number">3.1.</span> <span class="toc-text">什么是参数？</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E7%9A%84%E4%BD%9C%E7%94%A8%E6%9C%BA%E5%88%B6"><span class="toc-number">3.2.</span> <span class="toc-text">参数的作用机制</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E9%87%8F%E4%B8%8E%E6%A8%A1%E5%9E%8B%E8%83%BD%E5%8A%9B%E5%85%B3%E7%B3%BB"><span class="toc-number">3.3.</span> <span class="toc-text">参数量与模型能力关系</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E8%83%BD%E5%8A%9B%E7%9A%84%E5%86%B3%E5%AE%9A%E5%9B%A0%E7%B4%A0"><span class="toc-number">3.4.</span> <span class="toc-text">模型能力的决定因素</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%96%87%E6%9C%AC%E7%90%86%E8%A7%A3%E5%8E%9F%E7%90%86"><span class="toc-number">4.</span> <span class="toc-text">大模型文本理解原理</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%AF%8D%E5%B5%8C%E5%85%A5%EF%BC%88Word-Embedding%EF%BC%89"><span class="toc-number">4.1.</span> <span class="toc-text">词嵌入（Word Embedding）</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BB%8E%E8%AF%8D%E5%88%B0%E5%8F%A5%E5%AD%90%E7%9A%84%E7%90%86%E8%A7%A3%E8%BF%87%E7%A8%8B"><span class="toc-number">4.2.</span> <span class="toc-text">从词到句子的理解过程</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6"><span class="toc-number">4.3.</span> <span class="toc-text">注意力机制</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E7%90%86%E8%A7%A3%E6%9C%BA%E5%88%B6"><span class="toc-number">4.4.</span> <span class="toc-text">上下文理解机制</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#ChatGPT%E4%B8%8ETransformer%E6%9E%B6%E6%9E%84"><span class="toc-number">5.</span> <span class="toc-text">ChatGPT与Transformer架构</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#Transformer%E6%9E%B6%E6%9E%84%E6%A6%82%E8%BF%B0"><span class="toc-number">5.1.</span> <span class="toc-text">Transformer架构概述</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#GPT%E4%B8%8E-Transformer-%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">5.2.</span> <span class="toc-text">GPT与 Transformer 的关系</span></a></li></ol></li></ol>
+</div>
+</div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/%E8%BF%A6%E6%91%A9.jpg" data-sizes="auto" alt="Kenja" class="lazyload">
+  <div class="sidebar-author-name">Kenja</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">9</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">6</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">13</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/kenjayukari itemprop="url" target="_blank" aria-label="github" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/ itemprop="url" target="_blank" aria-label="bilibili" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-pixiv sidebar-social-icon">
+      <a href=https://www.pixiv.net/users/119815951 itemprop="url" target="_blank" aria-label="pixiv" rel="noopener nofollow noreferrer"></a>
+    </div>
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+</div>
+</div>
+        <div class="sidebar-btn-wrapper" style="position:static">
+          <div class="sidebar-toc-btn current"></div>
+          <div class="sidebar-common-btn"></div>
+        </div>
+    </div>
+  </div>
+  <div class="sidebar-widget">
+  </div>
+  </div>
+</aside>
+
+          <section id="main" aria-label="Main content"><article id="post-AI 入门" class="h-entry article" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner" data-aos="fade-up">
+    <div class="article-meta">
+      <div class="article-date">
+  <span class="article-date-link icon-calendar" data-aos="zoom-in">
+    <time datetime="2026-12-01T16:00:00.000Z" itemprop="datePublished">2026-12-02</time>
+    <time style="display: none;" id="post-update-time">2026-12-02</time>
+  </span>
+</div>
+
+    </div>
+    
+    <div class="hr-line"></div>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+        <h4 id="智能核心要素"><a href="#智能核心要素" class="headerlink" title="智能核心要素"></a>智能核心要素</h4><ul>
+<li>影响智能的三点核心要素：<ul>
+<li>算法：<strong>Transformer神经网络模型</strong>，模拟人类大脑神经元</li>
+<li>海量数据</li>
+<li>超级算力</li>
+</ul>
+</li>
+</ul>
+<h4 id="AI概述"><a href="#AI概述" class="headerlink" title="AI概述"></a>AI概述</h4><p><img src="/img/c8e84e023a88e0256cddb4e32e38e8a7.png"></p>
+<ul>
+<li><code>Artificial Intelligence</code>，<strong>AI</strong>：计算机科学的一个广泛领域，目标是让机器具备类人的“智能“，包括自然语言处理（NLP）、计算机视觉、机器人技术、专家系统等等；具体实现手段多种多样，包括规则系统、符号逻辑、统计方法、机器学习等</li>
+</ul>
+<h5 id="AI与大模型的关系"><a href="#AI与大模型的关系" class="headerlink" title="AI与大模型的关系"></a>AI与大模型的关系</h5><p><img src="/img/8017fdb6fc66ae5378844bca53373ede.png"></p>
+<ul>
+<li><p>机器学习内部包含多种学习范式：<strong>监督学习</strong>（需要标注数据）、<strong>无监督学习</strong>（从无标签数据中发现模式）、<strong>强化学习</strong>（通过与环境交互学习最优策略）</p>
+</li>
+<li><p><strong>深度学习</strong>：位于机器学习的核心位置。深度学习基于多层神经网络，能够学习数据的层次化表示，是现代AI技术的重要基础</p>
+</li>
+<li><p><strong>AIGC（AI Generated Content）</strong></p>
+<ul>
+<li>核心特征：内容由AI模型基于学习到的数据分布生成，而非简单的检索、复制</li>
+<li>应用形式：即AI生成内容。包括<strong>文本生成</strong>（文章写作、代码生成、对话生成等）、<strong>图像生成</strong>（图像创作、风格迁移、图像编辑等）、<strong>音频生成</strong>（语音合成、音乐创作等）、<strong>视频生成</strong>（视频创作、视频编辑等）</li>
+<li>AIGC的技术基础是生成式AI模型，大语言模型是文本AIGC的核心技术</li>
+</ul>
+</li>
+<li><p><strong>生成式AI（Generative AI）</strong></p>
+<ul>
+<li>机器学习的一个应用方向，生成式AI与深度学习有很强的关联，许多生成式模型都基于深度神经网络架构</li>
+<li>生成式AI通过学习数据的概率分布，能够生成与训练数据相似但全新的样本，专注于创建新的内容</li>
+</ul>
+</li>
+<li><p><code>Large Language Models</code>,  <strong>LLM</strong>：位于深度学习的核心，是深度学习技术在自然语言处理领域的典型应用</p>
+<ul>
+<li>大语言模型基于Transformer架构，通过大规模预训练学习语言规律，代表了当前AI技术发展的前沿水平</li>
+<li>大模型通过<strong>预训练-微调</strong>（Pre-training + Fine-tuning）范式，实现了 <strong>“一个模型，多种任务”</strong> 的能力</li>
+</ul>
+</li>
+</ul>
+<h4 id="大模型参数"><a href="#大模型参数" class="headerlink" title="大模型参数"></a>大模型参数</h4><h5 id="什么是参数？"><a href="#什么是参数？" class="headerlink" title="什么是参数？"></a>什么是参数？</h5><ul>
+<li>参数（Parameters）：神经网络中可学习的<strong>权重（Weights）</strong> 和<strong>偏置（Biases）</strong><ul>
+<li>参数是模型的核心组成部分，决定了模型如何将输入转换为输出</li>
+<li>在大语言模型中，参数主要存储在注意力层、前馈网络层和嵌入层中</li>
+<li>一般大模型的参数都是十亿起步，比如GPT3 的参数规模是175B，1B（1 Billion）等于10亿（即(10^9)）。</li>
+<li>参数的本质包括：<ul>
+<li><strong>权重矩阵</strong>（连接不同层神经元的权重，决定信息如何传递和转换）</li>
+<li><strong>偏置项</strong>（为每个神经元添加的常数项，用于调整激活阈值）</li>
+<li><strong>参数值</strong>（通过训练过程学习得到，编码了语言的统计规律和语义知识）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h5 id="参数的作用机制"><a href="#参数的作用机制" class="headerlink" title="参数的作用机制"></a>参数的作用机制</h5><p>参数定义了模型的函数映射关系。给定输入文本，模型通过<strong>前向传播</strong>（Forward Propagation）计算，参数值决定了每一步计算的权重，最终得到输出概率分布</p>
+<h5 id="参数量与模型能力关系"><a href="#参数量与模型能力关系" class="headerlink" title="参数量与模型能力关系"></a>参数量与模型能力关系</h5><p>参数量与模型能力存在正相关关系，但遵循收益递减规律：</p>
+<ul>
+<li>参数量增加带来的能力提升包括：<ul>
+<li><strong>模型容量提升</strong>（能够表示更复杂的函数映射关系）</li>
+<li><strong>知识存储能力增强</strong>（能够编码更多的语言知识和世界知识</li>
+<li><strong>泛化能力提升</strong>（在足够数据支持下，大模型泛化能力更强）</li>
+</ul>
+</li>
+<li>参数量增加的代价包括：<ul>
+<li><strong>计算成本</strong>（训练和推理的计算量随参数量线性或超线性增长）</li>
+<li><strong>内存需求</strong>（模型权重存储需求随参数量线性增长）</li>
+<li><strong>训练难度</strong>（大模型训练需要更复杂的分布式训练策略）</li>
+</ul>
+</li>
+</ul>
+<h5 id="模型能力的决定因素"><a href="#模型能力的决定因素" class="headerlink" title="模型能力的决定因素"></a>模型能力的决定因素</h5><ul>
+<li><strong>模型能力 &#x3D; f(参数量, 数据质量, 架构设计, 训练策略)</strong>，参数量是必要条件而非充分条件<ul>
+<li><strong>训练数据质量</strong>（数据规模、多样性、质量直接影响模型学习效果）</li>
+<li><strong>模型架构设计</strong>（Transformer架构的层数、隐藏层维度、注意力头数等超参数）</li>
+<li><strong>训练策略</strong>（学习率调度、优化器选择、正则化方法等训练技巧）</li>
+<li><strong>对齐优化</strong>（通过监督微调、RLHF等技术优化模型行为）</li>
+</ul>
+</li>
+</ul>
+<h4 id="大模型文本理解原理"><a href="#大模型文本理解原理" class="headerlink" title="大模型文本理解原理"></a>大模型文本理解原理</h4><p>大模型通过将文本转换为数值向量来表示和理解文本。这个过程基于分布式表示假设：语义相似的词在向量空间中距离相近</p>
+<ul>
+<li>模型通过大规模文本数据学习这种表示，使得向量空间中的几何关系反映语言的语义关系</li>
+</ul>
+<h5 id="词嵌入（Word-Embedding）"><a href="#词嵌入（Word-Embedding）" class="headerlink" title="词嵌入（Word Embedding）"></a>词嵌入（Word Embedding）</h5><ul>
+<li>词嵌入是将离散的词汇映射到连续向量空间的技术<ul>
+<li>每个词被表示为高维空间中的一个向量（通常维度为512、768、1024等），向量中的每个维度编码了词的某种语义或语法特征</li>
+</ul>
+</li>
+<li>词嵌入的数学表示：词汇表V中的每个词w_i映射到向量<code>e_i ∈ R^d</code>，嵌入矩阵<code>E ∈ R^(|V|×d)</code>存储所有词的向量表示，通过查找表（Lookup Table）或矩阵乘法实现词到向量的转换</li>
+</ul>
+<hr>
+<ul>
+<li><strong>举例说明</strong>：<ul>
+<li>假设我们有一个简单的词汇表V &#x3D; {“我”, “喜欢”, “AI”}，共3个词（|V| &#x3D; 3），向量维度d &#x3D; 4<ul>
+<li>词汇表索引：w_0 &#x3D; “我”，w_1 &#x3D; “喜欢”，w_2 &#x3D; “AI”</li>
+<li>每个词的向量表示（示例值）：<ul>
+<li><code>e_0 = [0.2, 0.5, 0.1, 0.8]</code> （”我”的向量）</li>
+<li><code>e_1 = [0.3, 0.4, 0.6, 0.2]</code> （”喜欢”的向量）</li>
+<li><code>e_2 = [0.9, 0.1, 0.3, 0.5]</code> （”AI”的向量）</li>
+</ul>
+</li>
+<li>嵌入矩阵E（3行×4列）：</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">E = [</span><br><span class="line">  [0.2, 0.5, 0.1, 0.8],  ← &quot;我&quot;的向量</span><br><span class="line">  [0.3, 0.4, 0.6, 0.2],  ← &quot;喜欢&quot;的向量</span><br><span class="line">  [0.9, 0.1, 0.3, 0.5]   ← &quot;AI&quot;的向量</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>查找表方式</strong>：当输入词”我”（索引为0）时，直接查找矩阵E的第0行，得到向量<code>[0.2, 0.5, 0.1, 0.8]</code></li>
+<li><strong>矩阵乘法方式</strong>：用one-hot向量<code>[1, 0, 0]</code>（表示”我”）乘以矩阵E，得到对应的词向量<br>在实际的大模型中，词汇表可能有几万个词，向量维度通常是512、768或1024，这个矩阵会非常大，但原理是一样的</li>
+</ul>
+<p>词嵌入的性质包括：</p>
+<ul>
+<li><strong>语义相似性</strong>（语义相近的词，向量距离如余弦相似度较小）</li>
+<li><strong>语义关系</strong>（词之间的关系可以通过向量运算表示，如”国王” - “男人” + “女人” ≈ “女王”）</li>
+<li><strong>上下文敏感性</strong>（现代大模型使用上下文相关的嵌入Contextual Embedding，同一词在不同语境下有不同的向量表示）</li>
+</ul>
+<h5 id="从词到句子的理解过程"><a href="#从词到句子的理解过程" class="headerlink" title="从词到句子的理解过程"></a>从词到句子的理解过程</h5><p>大模型理解文本的完整流程：</p>
+<ol>
+<li>Token化（Tokenization）  <ul>
+<li>将输入文本切分为Token序列：<code>T = [t_1, t_2, ..., t_n]</code></li>
+</ul>
+</li>
+<li>词嵌入（Embedding）  <ul>
+<li>将每个Token转换为向量：<code>E = [e_1, e_2, ..., e_n]</code>，其中e_i ∈ R^d</li>
+</ul>
+</li>
+<li>位置编码（Positional Encoding）  <ul>
+<li>为每个位置添加位置信息，使模型能够理解词序：  <code>P = [p_1, p_2, ..., p_n]</code>  </li>
+<li>输入表示：X &#x3D; E + P（向量相加）</li>
+</ul>
+</li>
+<li>自注意力机制（Self-Attention）  <ul>
+<li>计算Token之间的相关性权重，建立词与词之间的语义关联：  <ul>
+<li><code>Attention(Q, K, V) = softmax(QK^T / √d_k)V</code>  </li>
+<li>其中Q（Query）、K（Key）、V（Value）都是输入X的线性变换</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>前馈网络（Feed-Forward Network）  <ul>
+<li>对每个位置的特征进行非线性变换，提取更复杂的特征表示</li>
+</ul>
+</li>
+<li><strong>多层堆叠</strong>（Multi-Layer Stacking）：通过多个Transformer层（通常12-96层）逐层抽象，浅层学习局部语法和词级特征，中层学习短语和句法结构，深层学习语义和篇章级特征<img src="/img/26cfd6c80d232cf60993ea8234c44e28.png"></li>
+</ol>
+<h5 id="注意力机制"><a href="#注意力机制" class="headerlink" title="注意力机制"></a>注意力机制</h5><p>注意力机制通过计算Query、Key、Value之间的相似度，动态分配权重，使模型能够关注输入序列中的不同部分<br>注意力机制的核心优势包括：</p>
+<ul>
+<li><strong>并行计算</strong>（可以同时计算所有位置之间的注意力权重，提高计算效率）</li>
+<li><strong>长距离依赖</strong>（能够直接建模任意距离的Token之间的关系，不受距离限制）</li>
+<li><strong>可解释性</strong>（注意力权重可视化可以揭示模型关注的焦点）</li>
+</ul>
+<p><strong>多头注意力</strong>（Multi-Head Attention）使用多个注意力头并行计算，每个头关注不同的语义子空间，然后拼接融合，增强模型的表达能力</p>
+<h5 id="上下文理解机制"><a href="#上下文理解机制" class="headerlink" title="上下文理解机制"></a>上下文理解机制</h5><ul>
+<li>大模型通过以下机制实现上下文理解：<ul>
+<li><strong>自注意力机制</strong>（计算当前Token与序列中所有Token的关联度，建立全局上下文关系）</li>
+<li><strong>位置编码</strong>（通过位置编码或相对位置编码，使模型理解Token的绝对位置和相对位置关系）</li>
+<li><strong>上下文窗口</strong>（大模型的上下文窗口如4096、8192 Token允许模型同时处理长文本，保持对全局上下文的感知）</li>
+<li><strong>对话历史管理</strong>（在对话场景中，模型会将历史对话内容作为上下文输入，实现多轮对话的连贯性）</li>
+</ul>
+</li>
+</ul>
+<hr>
+<p>大模型的文本生成过程：</p>
+<ol>
+<li>编码阶段（Encoding）<br> 输入文本通过编码器转换为上下文表示向量序列，编码了输入的语义信息</li>
+<li><strong>解码阶段</strong>（Decoding）：解码器基于编码表示和已生成的内容，逐步生成下一个Token<ul>
+<li>使用掩码注意力确保只能看到已生成的Token，通过编码器-解码器注意力关注输入的相关部分，输出下一个Token的概率分布</li>
+</ul>
+</li>
+<li><strong>采样策略</strong>：根据概率分布采样生成Token，常见策略如下<ol>
+<li><strong>贪婪搜索</strong>（Greedy Search，选择概率最大的Token）</li>
+<li><strong>束搜索</strong>（Beam Search，保留多个候选序列）</li>
+<li><strong>核采样</strong>（Nucleus Sampling，从累积概率达到阈值的Token中采样）</li>
+</ol>
+</li>
+<li>迭代生成<br> 重复解码过程，直到生成结束标记或达到最大长度，完成文本生成<img src="/img/b0d8948f5f5fa17a42b8ca58c61748fe.png"></li>
+</ol>
+<h4 id="ChatGPT与Transformer架构"><a href="#ChatGPT与Transformer架构" class="headerlink" title="ChatGPT与Transformer架构"></a>ChatGPT与Transformer架构</h4><h5 id="Transformer架构概述"><a href="#Transformer架构概述" class="headerlink" title="Transformer架构概述"></a>Transformer架构概述</h5><ul>
+<li>Transformer：是基于注意力机制的深度学习架构<ul>
+<li>Transformer架构摒弃了循环神经网络（RNN）和卷积神经网络（CNN），完全基于自注意力机制构建，实现了并行计算和长距离依赖建模，成为大语言模型的基础架构</li>
+</ul>
+</li>
+<li>Transformer的核心创新包括：<ul>
+<li><strong>自注意力机制</strong>（替代RNN的序列建模能力，实现并行计算）</li>
+<li><strong>位置编码</strong>（通过位置编码替代RNN的隐式位置信息）</li>
+<li><strong>残差连接和层归一化</strong>（解决深层网络的训练难题）</li>
+</ul>
+</li>
+<li>Transformer意为”转换器”：指其将输入序列转换为输出序列的能力<ul>
+<li>Transformer通过编码器-解码器架构，将输入文本转换为内部表示，再转换为输出文本，在整个过程中不断转换信息的表示形式</li>
+</ul>
+</li>
+</ul>
+<h5 id="GPT与-Transformer-的关系"><a href="#GPT与-Transformer-的关系" class="headerlink" title="GPT与 Transformer 的关系"></a>GPT与 Transformer 的关系</h5><ul>
+<li>GPT（Generative Pre-trained Transformer）：是基于Transformer架构的生成式预训练语言模型<ul>
+<li><strong>架构选择</strong>：<ul>
+<li>GPT仅使用Transformer的解码器部分，采用单向自注意力（掩码自注意力）</li>
+<li><strong>预训练目标</strong>：通过自回归语言建模（Autoregressive Language Modeling）学习语言规律</li>
+<li><strong>任务适应</strong>：通过提示学习（Prompt Learning）和微调适应各种NLP任务</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>GPT系列模型包括：<ul>
+<li><strong>GPT-1</strong>（1.17亿参数，12层Transformer解码器）</li>
+<li><strong>GPT-2</strong>（15亿参数，48层Transformer解码器）</li>
+<li><strong>GPT-3</strong>（1750亿参数，96层Transformer解码器）</li>
+<li><strong>GPT-4</strong>（参数量未公开，架构可能包含多模态能力）<br>Transformer架构的提出标志着深度学习进入新阶段，为大规模预训练模型的发展奠定了基础，是当前AI技术的重要基石</li>
+</ul>
+</li>
+</ul>
+
+    </div>
+    <footer class="article-footer">
+        <a class="article-category-link" href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" title="人工智能" data-aos="zoom-in">人工智能</a>
+
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" rel="tag" title="人工智能">人工智能</a></li></ul>
+
+    </footer>
+  </div>
+    <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
+      <div class="article-nav-link-wrap right">
+            <img data-src="/images/banner.webp" data-sizes="auto" alt="软件开发流程" class="lazyload">
+        <a href="/2026/11/29/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E6%B5%81%E7%A8%8B/" aria-label="后一篇: 软件开发流程" title="后一篇: 软件开发流程"></a>
+        <div class="article-nav-caption">后一篇</div>
+        <h3 class="article-nav-title">
+            软件开发流程
+        </h3>
+      </div>
+  </nav>
+
+</article>
+
+
+</section>
+        </div>
+        <footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    <div>
+      <span class="icon-copyright"></span>
+        2026
+        <span class="footer-info-sep rotate"></span>
+      Kenja
+    </div>
+      <div>
+        <span class="icon-brush"></span>
+        17.3k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        01:13
+      </div>
+      <div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv">总访问量&nbsp;<span id="busuanzi_value_site_pv"></span></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv">总访客量&nbsp;<span id="busuanzi_value_site_uv"></span></span>
+      </div>
+  </div>
+</footer>
+
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div>
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap">
+      <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%99%BA%E8%83%BD%E6%A0%B8%E5%BF%83%E8%A6%81%E7%B4%A0"><span class="toc-number">1.</span> <span class="toc-text">智能核心要素</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#AI%E6%A6%82%E8%BF%B0"><span class="toc-number">2.</span> <span class="toc-text">AI概述</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#AI%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">2.1.</span> <span class="toc-text">AI与大模型的关系</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%8F%82%E6%95%B0"><span class="toc-number">3.</span> <span class="toc-text">大模型参数</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%82%E6%95%B0%EF%BC%9F"><span class="toc-number">3.1.</span> <span class="toc-text">什么是参数？</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E7%9A%84%E4%BD%9C%E7%94%A8%E6%9C%BA%E5%88%B6"><span class="toc-number">3.2.</span> <span class="toc-text">参数的作用机制</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E9%87%8F%E4%B8%8E%E6%A8%A1%E5%9E%8B%E8%83%BD%E5%8A%9B%E5%85%B3%E7%B3%BB"><span class="toc-number">3.3.</span> <span class="toc-text">参数量与模型能力关系</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E8%83%BD%E5%8A%9B%E7%9A%84%E5%86%B3%E5%AE%9A%E5%9B%A0%E7%B4%A0"><span class="toc-number">3.4.</span> <span class="toc-text">模型能力的决定因素</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%96%87%E6%9C%AC%E7%90%86%E8%A7%A3%E5%8E%9F%E7%90%86"><span class="toc-number">4.</span> <span class="toc-text">大模型文本理解原理</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%AF%8D%E5%B5%8C%E5%85%A5%EF%BC%88Word-Embedding%EF%BC%89"><span class="toc-number">4.1.</span> <span class="toc-text">词嵌入（Word Embedding）</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BB%8E%E8%AF%8D%E5%88%B0%E5%8F%A5%E5%AD%90%E7%9A%84%E7%90%86%E8%A7%A3%E8%BF%87%E7%A8%8B"><span class="toc-number">4.2.</span> <span class="toc-text">从词到句子的理解过程</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6"><span class="toc-number">4.3.</span> <span class="toc-text">注意力机制</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E7%90%86%E8%A7%A3%E6%9C%BA%E5%88%B6"><span class="toc-number">4.4.</span> <span class="toc-text">上下文理解机制</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#ChatGPT%E4%B8%8ETransformer%E6%9E%B6%E6%9E%84"><span class="toc-number">5.</span> <span class="toc-text">ChatGPT与Transformer架构</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#Transformer%E6%9E%B6%E6%9E%84%E6%A6%82%E8%BF%B0"><span class="toc-number">5.1.</span> <span class="toc-text">Transformer架构概述</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#GPT%E4%B8%8E-Transformer-%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">5.2.</span> <span class="toc-text">GPT与 Transformer 的关系</span></a></li></ol></li></ol>
+</div>
+</div>
+      <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/%E8%BF%A6%E6%91%A9.jpg" data-sizes="auto" alt="Kenja" class="lazyload">
+  <div class="sidebar-author-name">Kenja</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">9</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">6</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">13</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/kenjayukari itemprop="url" target="_blank" aria-label="github" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/ itemprop="url" target="_blank" aria-label="bilibili" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-pixiv sidebar-social-icon">
+      <a href=https://www.pixiv.net/users/119815951 itemprop="url" target="_blank" aria-label="pixiv" rel="noopener nofollow noreferrer"></a>
+    </div>
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+</div>
+</div>
+  </div>
+    <div class="sidebar-btn-wrapper">
+      <div class="sidebar-toc-btn current"></div>
+      <div class="sidebar-common-btn"></div>
+    </div>
+</nav>
+
+    </div>
+    
+<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+  
+<script src="/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 700,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+
+
+  <script>
+    var setupFirework = () => {
+      if (!false || !window.matchMedia('(max-width: 768px)').matches) {
+        window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'));
+      }
+    }
+  </script>
+  
+<script src="https://npm.webcache.cn/mouse-firework@0.2.0/dist/index.umd.js" integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8+pUoWX8n1rgq282T" crossorigin="anonymous" onload="setupFirework()" defer></script>
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+      
+      
+      <script data-pjax>
+        window.REIMU_POST = {
+          author: "Kenja",
+          title: "AI 常识",
+          url: "http://example.com/2026/12/02/AI%20%E5%85%A5%E9%97%A8/",
+          excerpt: "",
+          description: "",
+          stripContent: "智能核心要素 影响智能的三点核心要素： 算法：Transformer神经网络模型，模拟人类大脑神经元 海量数据 超级算力    AI概述  Artificial Intelligence，AI：计算机科学的一个广泛领域，目标是让机器具备类人的“智能“，包括自然语言处理（NLP）、计算机视觉、机器人技术、专家系统等等；具体实现手段多种多样，包括规则系统、符号逻辑、统计方法、机器学习等  AI与大模型的关系  机器学习内部包含多种学习范式：监督学习（需要标注数据）、无监督学习（从无标签数据中发现模式",
+          date: "Wed Dec 02 2026 00:00:00 GMT+0800",
+          updated: "Wed Dec 02 2026 09:17:59 GMT+0800",
+          cover: "/images/banner.webp",
+        };
+      </script>
+        
+<script src="/js/insert_highlight.js" data-pjax></script>
+
+      
+<script src="/js/tabs.js" data-pjax defer></script>
+
+      <script type="module" data-pjax>
+        (async () => {
+          const PhotoSwipeLightbox = (await safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js", "sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/")).default;
+          const initPswp = (gallery, children) => {
+            if (_$$(`${gallery} ${children}`).length > 0) {
+              new PhotoSwipeLightbox({
+                gallery,
+                children,
+                pswpModule: () => safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s")
+              }).init();
+            }
+          }
+          const pswp = () => {
+            initPswp('.article-entry', 'a.article-gallery-item');
+            initPswp('.article-gallery', 'a.article-gallery-item');
+          }
+          pswp();
+        })();
+      </script>
+        
+
+
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.12.6' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+  
+<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+  </body>
+  </html>
