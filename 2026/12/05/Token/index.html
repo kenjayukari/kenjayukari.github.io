@@ -1,0 +1,685 @@
+  <!DOCTYPE html>
+  <html lang="zh-CN"  data-theme-mode="auto">
+  <head>
+  <meta charset="utf-8">
+  
+  
+  
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_ex15nbittbh';window.REIMU_CONFIG.clipboard_tips = {"success":{"zh-CN":"复制成功 (*^▽^*)"},"fail":{"zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = '本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'http://example.com';window.REIMU_CONFIG.relative = '/';window.REIMU_CONFIG.dark_mode = {"button":true,"mode":"auto"};</script>
+  <title>
+    Token | 随缘更新
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_ex15nbittbh.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="/css/loader.css">
+
+    <meta name="description" content="大模型 Token什么是token Token：大语言模型处理文本的基本单元，是模型输入输出的最小处理单位 文本在输入模型前需要经过Token化（Tokenization）过程，将原始文本切分成Token序列    Token 的切分方法 大模型主要使用子词（Subword）Tokenization方法，常见的有： BPE（Byte Pair Encoding）：通过迭代合并最频繁的字符对来构建词">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Token">
+<meta property="og:url" content="http://example.com/2026/12/05/Token/index.html">
+<meta property="og:site_name" content="随缘更新">
+<meta property="og:description" content="大模型 Token什么是token Token：大语言模型处理文本的基本单元，是模型输入输出的最小处理单位 文本在输入模型前需要经过Token化（Tokenization）过程，将原始文本切分成Token序列    Token 的切分方法 大模型主要使用子词（Subword）Tokenization方法，常见的有： BPE（Byte Pair Encoding）：通过迭代合并最频繁的字符对来构建词">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-04T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-05T07:57:21.963Z">
+<meta property="article:author" content="Kenja">
+<meta property="article:tag" content="人工智能">
+<meta name="twitter:card" content="summary">
+    <link rel="alternate" href="/atom.xml" title="随缘更新" type="application/atom+xml">
+    <link rel="shortcut icon" href="/images/favicon.ico">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+    
+<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
+
+    
+<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.3/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+      <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate">
+          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg>
+      </div>
+      <div class="loading-word">少女祈祷中...</div>
+    </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script>
+<div id="copy-tooltip"></div>
+<div id="heatmap-tooltip"></div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation">
+        <a class="main-nav-link-wrap" href="/">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">首页</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/archives">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">归档</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/about">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">关于</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/friend">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">友链</span>
+        </a>
+    <a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation">
+      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS 订阅" aria-label="RSS 订阅" target="_blank"></a>
+  </nav>
+</div>
+<header id="header" aria-label="Site header">
+        <picture>
+        </picture>
+          <img  fetchpriority="high" src="/images/banner.webp" alt="Token">
+  <div id="header-outer">
+    <div id="header-title">
+          <span id="logo">
+            <h1 data-aos="slide-up">Token</h1>
+          </span>
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+        </h2>
+    </div>
+  </div>
+</header>
+
+        <div id="content" aria-label="Page content"  class="sidebar-right" >
+          <aside id="sidebar" aria-label="Sidebar">
+  <div class="sidebar-wrapper-container sticky">
+    
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+        <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B-Token"><span class="toc-number">1.</span> <span class="toc-text">大模型 Token</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFtoken"><span class="toc-number">1.1.</span> <span class="toc-text">什么是token</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Token-%E7%9A%84%E5%88%87%E5%88%86%E6%96%B9%E6%B3%95"><span class="toc-number">1.2.</span> <span class="toc-text">Token 的切分方法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81Token%E5%8C%96%EF%BC%9F"><span class="toc-number">1.3.</span> <span class="toc-text">为什么需要Token化？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Token%E6%95%B0%E9%87%8F%E4%B8%8EAPI%E6%88%90%E6%9C%AC"><span class="toc-number">1.4.</span> <span class="toc-text">Token数量与API成本</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%AD%E8%A8%80-Token%E5%8C%96-%E6%95%88%E7%8E%87"><span class="toc-number">1.5.</span> <span class="toc-text">语言 Token化 效率</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Context-Window"><span class="toc-number">1.6.</span> <span class="toc-text">Context Window</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Token"><span class="toc-number">2.</span> <span class="toc-text">Token</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BC%96%E7%A0%81%E4%B8%8E%E8%A7%A3%E7%A0%81"><span class="toc-number">2.1.</span> <span class="toc-text">编码与解码</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Tokenizer%E7%9A%84%E8%AE%AD%E7%BB%83%E8%BF%87%E7%A8%8B"><span class="toc-number">2.2.</span> <span class="toc-text">Tokenizer的训练过程</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Tokenizer%E7%9A%84%E4%BD%BF%E7%94%A8%E8%BF%87%E7%A8%8B"><span class="toc-number">2.3.</span> <span class="toc-text">Tokenizer的使用过程</span></a></li></ol></li></ol>
+</div>
+</div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/%E8%BF%A6%E6%91%A9.jpg" data-sizes="auto" alt="Kenja" class="lazyload">
+  <div class="sidebar-author-name">Kenja</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">11</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">6</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">13</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/kenjayukari itemprop="url" target="_blank" aria-label="github" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/ itemprop="url" target="_blank" aria-label="bilibili" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-pixiv sidebar-social-icon">
+      <a href=https://www.pixiv.net/users/119815951 itemprop="url" target="_blank" aria-label="pixiv" rel="noopener nofollow noreferrer"></a>
+    </div>
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+</div>
+</div>
+        <div class="sidebar-btn-wrapper" style="position:static">
+          <div class="sidebar-toc-btn current"></div>
+          <div class="sidebar-common-btn"></div>
+        </div>
+    </div>
+  </div>
+  <div class="sidebar-widget">
+  </div>
+  </div>
+</aside>
+
+          <section id="main" aria-label="Main content"><article id="post-Token" class="h-entry article" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner" data-aos="fade-up">
+    <div class="article-meta">
+      <div class="article-date">
+  <span class="article-date-link icon-calendar" data-aos="zoom-in">
+    <time datetime="2026-12-04T16:00:00.000Z" itemprop="datePublished">2026-12-05</time>
+    <time style="display: none;" id="post-update-time">2026-12-05</time>
+  </span>
+</div>
+
+    </div>
+    
+    <div class="hr-line"></div>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+        <h3 id="大模型-Token"><a href="#大模型-Token" class="headerlink" title="大模型 Token"></a>大模型 Token</h3><h4 id="什么是token"><a href="#什么是token" class="headerlink" title="什么是token"></a>什么是token</h4><ul>
+<li>Token：大语言模型处理文本的基本单元，是模型输入输出的最小处理单位<ul>
+<li>文本在输入模型前需要经过Token化（Tokenization）过程，将原始文本切分成Token序列</li>
+</ul>
+</li>
+</ul>
+<h4 id="Token-的切分方法"><a href="#Token-的切分方法" class="headerlink" title="Token 的切分方法"></a>Token 的切分方法</h4><ul>
+<li>大模型主要使用子词（Subword）Tokenization方法，常见的有：<ul>
+<li><strong>BPE（Byte Pair Encoding）</strong>：通过迭代合并最频繁的字符对来构建词汇表。BPE能够平衡词汇表大小和Token数量，对未知词有较好的处理能力。</li>
+<li><strong>WordPiece</strong>：类似BPE，但基于概率模型选择合并对，BERT等模型使用</li>
+<li><strong>SentencePiece</strong>：将文本视为Unicode字符序列，支持多语言统一处理</li>
+</ul>
+</li>
+<li>Token化示例：<ul>
+<li>中文”我喜欢AI”可能被切分为<code>[&quot;我&quot;, &quot;喜欢&quot;, &quot;AI&quot;]</code>或<code>[&quot;我&quot;, &quot;喜&quot;, &quot;欢&quot;, &quot;AI&quot;]</code></li>
+<li>英文”I love AI”可能被切分为<code>[&quot;I&quot;, &quot; love&quot;, &quot; AI&quot;]</code>（注意空格可能作为Token的一部分）</li>
+</ul>
+</li>
+</ul>
+<h4 id="为什么需要Token化？"><a href="#为什么需要Token化？" class="headerlink" title="为什么需要Token化？"></a>为什么需要Token化？</h4><p>Token化的原因包括：</p>
+<ul>
+<li><strong>统一文本表示</strong>（不同语言的文字系统差异很大，Token化提供统一的文本表示方式，便于模型处理多语言文本）</li>
+<li><strong>处理未知词</strong>（子词Tokenization能够将未知词分解为已知的子词，提高模型的泛化能力）</li>
+<li><strong>平衡效率与效果</strong>（合理的Token切分能够在词汇表大小和序列长度之间取得平衡，既保证模型效率，又维持语义完整性）</li>
+<li><strong>适配模型架构</strong>（Transformer等模型架构要求输入是固定格式的Token序列，Token化是模型输入的必要预处理步骤）</li>
+</ul>
+<h4 id="Token数量与API成本"><a href="#Token数量与API成本" class="headerlink" title="Token数量与API成本"></a>Token数量与API成本</h4><ul>
+<li>大模型API通常按Token数量计费：<ul>
+<li><strong>输入Token</strong>（Input Tokens）：用户发送给模型的文本Token数量</li>
+<li><strong>输出Token</strong>（Output Tokens）：是模型生成回复的Token数量，总<strong>Token消耗 &#x3D; 输入Token + 输出Token</strong></li>
+</ul>
+</li>
+<li>成本计算示例：输入100个Token，输出200个Token，总消耗300个Token，成本 &#x3D; 300 × 单价（通常输入和输出Token单价不同）</li>
+</ul>
+<h4 id="语言-Token化-效率"><a href="#语言-Token化-效率" class="headerlink" title="语言 Token化 效率"></a>语言 Token化 效率</h4><p>不同语言的Token化效率不同：</p>
+<ul>
+<li><strong>中文</strong>：汉字是表意文字，通常1个汉字对应1-2个Token</li>
+<li><strong>英文</strong>：使用子词切分，通常1个单词对应1个Token（简单词）或更多Token（复杂词）</li>
+<li><strong>代码</strong>Token化：通常保留语法结构，Token数量与代码复杂度相关。实际估算需要考虑具体Token化器的实现，不同模型的Token化结果可能不同</li>
+</ul>
+<h4 id="Context-Window"><a href="#Context-Window" class="headerlink" title="Context Window"></a>Context Window</h4><ul>
+<li><strong>上下文窗口</strong>（Context Window）：即大模型对Token数量有严格限制<ul>
+<li><strong>输入长度限制</strong>：单次输入不能超过最大Token数</li>
+<li><strong>输出长度限制</strong>：单次生成有最大Token数限制</li>
+<li><strong>总长度限制</strong>：输入+输出不能超过模型的最大上下文窗口</li>
+</ul>
+</li>
+</ul>
+<h3 id="Token"><a href="#Token" class="headerlink" title="Token"></a>Token</h3><ul>
+<li><strong><code>Tokenizer</code></strong>：即文本分词器&#x2F;标记器，在大模型与人类语言之间充当翻译官和压缩机<ul>
+<li>翻译官：<ul>
+<li>大模型本质上是一个巨大的数学函数，内部全为矩阵运算<ul>
+<li>故必须依靠 <code>tokenizer</code> 完成文字与数字之间的双向转换</li>
+</ul>
+</li>
+<li><code>tokenizer</code>核心负责两个关键环节：<ol>
+<li>编码（<code>Encoding</code>：文字转数字）</li>
+<li>解码（<code>Decoding</code>：数字转文字）</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>压缩机：<ul>
+<li><code>tokenizer</code> 让模型输入更少，故模型的训练和推理效率也更高</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">计量单位</th>
+<th align="left">等价 Token 数量</th>
+<th align="left">换算说明 &#x2F; 规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>1 Token</code></strong></td>
+<td align="left">≈ <code>1.5 ~ 2</code> 个汉字</td>
+<td align="left"><strong>常见中文词汇被合并压缩</strong>（如 9 个汉字合并为 4 个 token）</td>
+</tr>
+<tr>
+<td align="left"><strong><code>1 Token</code></strong></td>
+<td align="left">≈ <code>4</code> 个英文字母</td>
+<td align="left">英文按子词或字母切分</td>
+</tr>
+<tr>
+<td align="left"><strong><code>1 Token</code></strong></td>
+<td align="left">≈ <code>0.75</code> 个英文单词</td>
+<td align="left">约 3 个英文单词对应 4 个 token</td>
+</tr>
+</tbody></table>
+<ul>
+<li>估算40 万 <code>context window</code>（即 400,000 <code>token</code>）代表的信息容量：<ul>
+<li>汉字容量：<code>400,000 × (1.5 ~ 2)</code> ≈ <strong><code>60 ~ 80 万汉字</code></strong></li>
+<li>英文单词量：<code>400,000 × 0.75</code> ≈ <strong><code>30 万英文单词</code></strong></li>
+</ul>
+</li>
+</ul>
+<h4 id="编码与解码"><a href="#编码与解码" class="headerlink" title="编码与解码"></a>编码与解码</h4><ul>
+<li>用户提问到模型响应的流程：用户输入文本 → <code>Tokenizer</code> 编码 → 大模型运算 → <code>Tokenizer</code> 解码 → 最终输出文本</li>
+<li>编码（<code>Encoding</code>）：<ol>
+<li><strong>切分</strong>：将输入的完整句子拆解为最小单位碎片，这些碎片即为 <strong><code>Token</code></strong><ul>
+<li>“马克喜欢人工智能吗” —&gt; “马”、“克”、“喜”、“欢”、“人”、“工”、“智”、“能”、“吗”</li>
+</ul>
+</li>
+<li><strong>映射</strong>：每个<code>token</code>-&gt; 对应数字编号<code>token id</code>，输出<code>token id</code>列表<ul>
+<li>这俩通常以哈希表 + 数组映射存储</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>解码（<code>Decoding</code>）：<ol>
+<li>无需切分，<code>LLM</code>每次推理只会给出一个 <code>token id</code></li>
+<li>映射：将大模型输出的单个 <code>token id</code> 查表反向转换为可读的 <code>token</code> 字符文本<ul>
+<li>如：数字 <code>36</code> -&gt; “喜欢”</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h4 id="Tokenizer的训练过程"><a href="#Tokenizer的训练过程" class="headerlink" title="Tokenizer的训练过程"></a>Tokenizer的训练过程</h4><ul>
+<li><code>tokenizer</code>：通过算法在大量语料库上训练生成的<ul>
+<li>业界主流的 <code>tokenizer</code> 算法分为 <code>Unigram</code> 和 <code>BPE</code>（<code>Byte-Pair Encoding</code>）</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">算法名称</th>
+<th align="left">主要使用厂商&#x2F;模型</th>
+<th align="left">核心思想与特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Unigram</code></td>
+<td align="left">Google</td>
+<td align="left">基于概率语言模型，从大词表逐步剪枝剔除</td>
+</tr>
+<tr>
+<td align="left"><code>BPE</code> (字节对编码)</td>
+<td align="left">OpenAI、Anthropic</td>
+<td align="left">基于频次统计，从小字表开始逐步合并高频相邻字符</td>
+</tr>
+</tbody></table>
+<ul>
+<li><code>BPE</code>（字节对编码）：从训练材料中找出经常一起使用的字词，将其合并作为一个 <code>token</code>。<code>tokenizer</code> 训练完成后会产生 2 个核心产物：<ul>
+<li>词表（<code>Vocabulary</code>）：记录 <code>token</code> 与 <code>token id</code>映射关系的表格</li>
+<li>合并规则（<code>Merge Rules</code>）：记录字符合并公式与优先级的逻辑清单</li>
+</ul>
+</li>
+<li><code>BPE</code> 训练阶段的具体执行步骤：![[Pasted image 20260805200924.png]]<ol>
+<li><strong>初始化单字词表</strong>：把训练材料中所有出现的单字放到词表中，并为每一个字分配一个数字作为 <code>token id</code></li>
+<li><strong>扫描统计频次</strong>：算法扫描整段训练材料，统计哪些字或哪些词经常挨在一起</li>
+<li><strong>合并高频组合并更新</strong>：<ul>
+<li>注： 合并后的词还可以继续合并，形成更长的词汇 <code>token</code></li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h4 id="Tokenizer的使用过程"><a href="#Tokenizer的使用过程" class="headerlink" title="Tokenizer的使用过程"></a>Tokenizer的使用过程</h4><ul>
+<li>编码（<code>Encoding</code>）：![[Pasted image 20260805202108.png]]<ol>
+<li>切分：先把输入文本拆成不可再分的字符，根据训练好的合并规则表（按优先级排序），反复做贪心合并：<ul>
+<li>匹配规则 <code>智 + 能 = 智能</code> → 合并“智”和“能”</li>
+<li>匹配规则 <code>人 + 工 = 人工</code> → 合并“人”和“工”</li>
+<li>匹配规则 <code>人工 + 智能 = 人工智能</code> → 合并“人工”和“智能”</li>
+<li>匹配规则 <code>喜 + 欢 = 喜欢</code> → 合并“喜”和“欢”</li>
+<li>匹配规则 <code>马 + 克 = 马克</code> → 合并“马”和“克”</li>
+<li>最终切分出 4 个 <code>token</code>：“马克”、“喜欢”、“人工智能”、“吗”</li>
+</ul>
+</li>
+<li>映射：根据词表查找每个 <code>token</code> 对应的 <code>token id</code>（如“马克”→ 35，“喜欢”→ 36 等），输出 <code>token id</code> 列表</li>
+</ol>
+</li>
+<li>解码（<code>Decoding</code>）：LLM经过推理逐个吐出一个 <code>token id</code>，并反向映射为可读字符</li>
+</ul>
+
+    </div>
+    <footer class="article-footer">
+        <a class="article-category-link" href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" title="人工智能" data-aos="zoom-in">人工智能</a>
+
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" rel="tag" title="人工智能">人工智能</a></li></ul>
+
+    </footer>
+  </div>
+    <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
+      <div class="article-nav-link-wrap right">
+            <img data-src="/images/banner.webp" data-sizes="auto" alt="AI 常识" class="lazyload">
+        <a href="/2026/12/02/AI%20%E5%85%A5%E9%97%A8/" aria-label="后一篇: AI 常识" title="后一篇: AI 常识"></a>
+        <div class="article-nav-caption">后一篇</div>
+        <h3 class="article-nav-title">
+            AI 常识
+        </h3>
+      </div>
+  </nav>
+
+</article>
+
+
+</section>
+        </div>
+        <footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    <div>
+      <span class="icon-copyright"></span>
+        2026
+        <span class="footer-info-sep rotate"></span>
+      Kenja
+    </div>
+      <div>
+        <span class="icon-brush"></span>
+        19.5k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        01:23
+      </div>
+      <div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv">总访问量&nbsp;<span id="busuanzi_value_site_pv"></span></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv">总访客量&nbsp;<span id="busuanzi_value_site_uv"></span></span>
+      </div>
+  </div>
+</footer>
+
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div>
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap">
+      <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B-Token"><span class="toc-number">1.</span> <span class="toc-text">大模型 Token</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AFtoken"><span class="toc-number">1.1.</span> <span class="toc-text">什么是token</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Token-%E7%9A%84%E5%88%87%E5%88%86%E6%96%B9%E6%B3%95"><span class="toc-number">1.2.</span> <span class="toc-text">Token 的切分方法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81Token%E5%8C%96%EF%BC%9F"><span class="toc-number">1.3.</span> <span class="toc-text">为什么需要Token化？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Token%E6%95%B0%E9%87%8F%E4%B8%8EAPI%E6%88%90%E6%9C%AC"><span class="toc-number">1.4.</span> <span class="toc-text">Token数量与API成本</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AF%AD%E8%A8%80-Token%E5%8C%96-%E6%95%88%E7%8E%87"><span class="toc-number">1.5.</span> <span class="toc-text">语言 Token化 效率</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Context-Window"><span class="toc-number">1.6.</span> <span class="toc-text">Context Window</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Token"><span class="toc-number">2.</span> <span class="toc-text">Token</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BC%96%E7%A0%81%E4%B8%8E%E8%A7%A3%E7%A0%81"><span class="toc-number">2.1.</span> <span class="toc-text">编码与解码</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Tokenizer%E7%9A%84%E8%AE%AD%E7%BB%83%E8%BF%87%E7%A8%8B"><span class="toc-number">2.2.</span> <span class="toc-text">Tokenizer的训练过程</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Tokenizer%E7%9A%84%E4%BD%BF%E7%94%A8%E8%BF%87%E7%A8%8B"><span class="toc-number">2.3.</span> <span class="toc-text">Tokenizer的使用过程</span></a></li></ol></li></ol>
+</div>
+</div>
+      <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/%E8%BF%A6%E6%91%A9.jpg" data-sizes="auto" alt="Kenja" class="lazyload">
+  <div class="sidebar-author-name">Kenja</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">11</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">6</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">13</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/kenjayukari itemprop="url" target="_blank" aria-label="github" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/ itemprop="url" target="_blank" aria-label="bilibili" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-pixiv sidebar-social-icon">
+      <a href=https://www.pixiv.net/users/119815951 itemprop="url" target="_blank" aria-label="pixiv" rel="noopener nofollow noreferrer"></a>
+    </div>
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+</div>
+</div>
+  </div>
+    <div class="sidebar-btn-wrapper">
+      <div class="sidebar-toc-btn current"></div>
+      <div class="sidebar-common-btn"></div>
+    </div>
+</nav>
+
+    </div>
+    
+<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+  
+<script src="/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 700,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+
+
+  <script>
+    var setupFirework = () => {
+      if (!false || !window.matchMedia('(max-width: 768px)').matches) {
+        window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'));
+      }
+    }
+  </script>
+  
+<script src="https://npm.webcache.cn/mouse-firework@0.2.0/dist/index.umd.js" integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8+pUoWX8n1rgq282T" crossorigin="anonymous" onload="setupFirework()" defer></script>
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+      
+      
+      <script data-pjax>
+        window.REIMU_POST = {
+          author: "Kenja",
+          title: "Token",
+          url: "http://example.com/2026/12/05/Token/",
+          excerpt: "",
+          description: "",
+          stripContent: "大模型 Token什么是token Token：大语言模型处理文本的基本单元，是模型输入输出的最小处理单位 文本在输入模型前需要经过Token化（Tokenization）过程，将原始文本切分成Token序列    Token 的切分方法 大模型主要使用子词（Subword）Tokenization方法，常见的有： BPE（Byte Pair Encoding）：通过迭代合并最频繁的字符对来构建词汇表。BPE能够平衡词汇表大小和Token数量，对未知词有较好的处理能力。 WordPiece：类似",
+          date: "Sat Dec 05 2026 00:00:00 GMT+0800",
+          updated: "Sat Dec 05 2026 15:57:21 GMT+0800",
+          cover: "/images/banner.webp",
+        };
+      </script>
+        
+<script src="/js/insert_highlight.js" data-pjax></script>
+
+      
+<script src="/js/tabs.js" data-pjax defer></script>
+
+      <script type="module" data-pjax>
+        (async () => {
+          const PhotoSwipeLightbox = (await safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js", "sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/")).default;
+          const initPswp = (gallery, children) => {
+            if (_$$(`${gallery} ${children}`).length > 0) {
+              new PhotoSwipeLightbox({
+                gallery,
+                children,
+                pswpModule: () => safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s")
+              }).init();
+            }
+          }
+          const pswp = () => {
+            initPswp('.article-entry', 'a.article-gallery-item');
+            initPswp('.article-gallery', 'a.article-gallery-item');
+          }
+          pswp();
+        })();
+      </script>
+        
+
+
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.12.6' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+  
+<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+  </body>
+  </html>
