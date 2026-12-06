@@ -22,11 +22,14 @@
 <meta property="og:site_name" content="随缘更新">
 <meta property="og:description" content="大模型 Token什么是token Token：大语言模型处理文本的基本单元，是模型输入输出的最小处理单位 文本在输入模型前需要经过Token化（Tokenization）过程，将原始文本切分成Token序列    Token 的切分方法 大模型主要使用子词（Subword）Tokenization方法，常见的有： BPE（Byte Pair Encoding）：通过迭代合并最频繁的字符对来构建词">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/img/20260805200924.png">
+<meta property="og:image" content="http://example.com/img/20260805202108.png">
 <meta property="article:published_time" content="2026-12-04T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T07:57:21.963Z">
+<meta property="article:modified_time" content="2026-12-06T02:58:01.768Z">
 <meta property="article:author" content="Kenja">
 <meta property="article:tag" content="人工智能">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/img/20260805200924.png">
     <link rel="alternate" href="/atom.xml" title="随缘更新" type="application/atom+xml">
     <link rel="shortcut icon" href="/images/favicon.ico">
   
@@ -226,7 +229,7 @@
       <div class="article-date">
   <span class="article-date-link icon-calendar" data-aos="zoom-in">
     <time datetime="2026-12-04T16:00:00.000Z" itemprop="datePublished">2026-12-05</time>
-    <time style="display: none;" id="post-update-time">2026-12-05</time>
+    <time style="display: none;" id="post-update-time">2026-12-06</time>
   </span>
 </div>
 
@@ -388,7 +391,8 @@
 <li>合并规则（<code>Merge Rules</code>）：记录字符合并公式与优先级的逻辑清单</li>
 </ul>
 </li>
-<li><code>BPE</code> 训练阶段的具体执行步骤：![[Pasted image 20260805200924.png]]<ol>
+<li><code>BPE</code> 训练阶段的具体执行步骤：</li>
+<li><img src="/img/20260805200924.png"><ol>
 <li><strong>初始化单字词表</strong>：把训练材料中所有出现的单字放到词表中，并为每一个字分配一个数字作为 <code>token id</code></li>
 <li><strong>扫描统计频次</strong>：算法扫描整段训练材料，统计哪些字或哪些词经常挨在一起</li>
 <li><strong>合并高频组合并更新</strong>：<ul>
@@ -399,7 +403,7 @@
 </li>
 </ul>
 <h4 id="Tokenizer的使用过程"><a href="#Tokenizer的使用过程" class="headerlink" title="Tokenizer的使用过程"></a>Tokenizer的使用过程</h4><ul>
-<li>编码（<code>Encoding</code>）：![[Pasted image 20260805202108.png]]<ol>
+<li>编码（<code>Encoding</code>）：<img src="/img/20260805202108.png"><ol>
 <li>切分：先把输入文本拆成不可再分的字符，根据训练好的合并规则表（按优先级排序），反复做贪心合并：<ul>
 <li>匹配规则 <code>智 + 能 = 智能</code> → 合并“智”和“能”</li>
 <li>匹配规则 <code>人 + 工 = 人工</code> → 合并“人”和“工”</li>
@@ -614,7 +618,7 @@
           description: "",
           stripContent: "大模型 Token什么是token Token：大语言模型处理文本的基本单元，是模型输入输出的最小处理单位 文本在输入模型前需要经过Token化（Tokenization）过程，将原始文本切分成Token序列    Token 的切分方法 大模型主要使用子词（Subword）Tokenization方法，常见的有： BPE（Byte Pair Encoding）：通过迭代合并最频繁的字符对来构建词汇表。BPE能够平衡词汇表大小和Token数量，对未知词有较好的处理能力。 WordPiece：类似",
           date: "Sat Dec 05 2026 00:00:00 GMT+0800",
-          updated: "Sat Dec 05 2026 15:57:21 GMT+0800",
+          updated: "Sun Dec 06 2026 10:58:01 GMT+0800",
           cover: "/images/banner.webp",
         };
       </script>
