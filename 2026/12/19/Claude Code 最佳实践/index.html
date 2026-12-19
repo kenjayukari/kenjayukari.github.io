@@ -1,0 +1,1061 @@
+  <!DOCTYPE html>
+  <html lang="zh-CN"  data-theme-mode="auto">
+  <head>
+  <meta charset="utf-8">
+  
+  
+  
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_ex15nbittbh';window.REIMU_CONFIG.clipboard_tips = {"success":{"zh-CN":"复制成功 (*^▽^*)"},"fail":{"zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = '本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'http://example.com';window.REIMU_CONFIG.relative = '/';window.REIMU_CONFIG.dark_mode = {"button":true,"mode":"auto"};</script>
+  <title>
+    Claude Code 最佳实践 | 随缘更新
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_ex15nbittbh.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="/css/loader.css">
+
+    <meta name="description" content="出处：Best practices for Claude Code - Claude Code Docs 对该文档仅做了翻译    Claude Code 最佳实践 让 Claude Code 发挥更大作用：告诉 Claude 它看不到的信息、给它可运行的检查项，并强制执行不可破例的规则。  Claude Code 的设计理念是，在大多数情况下，你在新会话中输入的第一个普通提示词无需任何额外配置">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code 最佳实践">
+<meta property="og:url" content="http://example.com/2026/12/19/Claude%20Code%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/index.html">
+<meta property="og:site_name" content="随缘更新">
+<meta property="og:description" content="出处：Best practices for Claude Code - Claude Code Docs 对该文档仅做了翻译    Claude Code 最佳实践 让 Claude Code 发挥更大作用：告诉 Claude 它看不到的信息、给它可运行的检查项，并强制执行不可破例的规则。  Claude Code 的设计理念是，在大多数情况下，你在新会话中输入的第一个普通提示词无需任何额外配置">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-19T01:13:50.700Z">
+<meta property="article:author" content="Kenja">
+<meta property="article:tag" content="VibeCoding">
+<meta name="twitter:card" content="summary">
+    <link rel="alternate" href="/atom.xml" title="随缘更新" type="application/atom+xml">
+    <link rel="shortcut icon" href="/images/favicon.ico">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+    
+<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
+
+    
+<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.3/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+      <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate">
+          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg>
+      </div>
+      <div class="loading-word">少女祈祷中...</div>
+    </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script>
+<div id="copy-tooltip"></div>
+<div id="heatmap-tooltip"></div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation">
+        <a class="main-nav-link-wrap" href="/">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">首页</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/archives">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">归档</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/about">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">关于</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/friend">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">友链</span>
+        </a>
+    <a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation">
+      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS 订阅" aria-label="RSS 订阅" target="_blank"></a>
+  </nav>
+</div>
+<header id="header" aria-label="Site header">
+        <picture>
+        </picture>
+          <img  fetchpriority="high" src="/images/banner.webp" alt="Claude Code 最佳实践">
+  <div id="header-outer">
+    <div id="header-title">
+          <span id="logo">
+            <h1 data-aos="slide-up">Claude Code 最佳实践</h1>
+          </span>
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+        </h2>
+    </div>
+  </div>
+</header>
+
+        <div id="content" aria-label="Page content"  class="sidebar-right" >
+          <aside id="sidebar" aria-label="Sidebar">
+  <div class="sidebar-wrapper-container sticky">
+    
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+        <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Claude-Code-%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="toc-number">1.</span> <span class="toc-text">Claude Code 最佳实践</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A1%AE%E5%AE%9A%E6%80%A7%E4%B8%8E%E9%9D%9E%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%8C%87%E4%BB%A4"><span class="toc-number">1.1.</span> <span class="toc-text">确定性与非确定性指令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%91%8A%E8%AF%89-Claude-%E5%AE%83%E7%9C%8B%E4%B8%8D%E5%88%B0%E7%9A%84%E4%BF%A1%E6%81%AF"><span class="toc-number">1.2.</span> <span class="toc-text">告诉 Claude 它看不到的信息</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%99%E5%87%BA%E5%85%B7%E4%BD%93%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-number">1.2.1.</span> <span class="toc-text">写出具体的提示词</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E5%92%8C-Claude-%E5%A4%B4%E8%84%91%E9%A3%8E%E6%9A%B4"><span class="toc-number">1.2.2.</span> <span class="toc-text">先和 Claude 头脑风暴</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%9D%E6%8C%81-CLAUDE-md-%E7%AE%80%E7%9F%AD"><span class="toc-number">1.2.3.</span> <span class="toc-text">保持 CLAUDE.md 简短</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%86%E8%A7%84%E5%88%99%E9%99%90%E5%AE%9A%E5%9C%A8%E4%BB%A3%E7%A0%81%E5%BA%93%E7%9A%84%E6%9F%90%E4%B8%80%E9%83%A8%E5%88%86"><span class="toc-number">1.2.4.</span> <span class="toc-text">将规则限定在代码库的某一部分</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%86%E5%9B%A2%E9%98%9F%E6%B5%81%E7%A8%8B%E6%94%BE%E5%85%A5%E6%8A%80%E8%83%BD%EF%BC%88Skills%EF%BC%89%E4%B8%AD"><span class="toc-number">1.2.5.</span> <span class="toc-text">将团队流程放入技能（Skills）中</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%9E%E6%8E%A5-Claude-%E6%89%80%E9%9C%80%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="toc-number">1.2.6.</span> <span class="toc-text">连接 Claude 所需的工具</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%99-Claude-%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5%E9%A1%B9"><span class="toc-number">1.3.</span> <span class="toc-text">给 Claude 一个可运行的检查项</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B9%E6%8D%AE%E4%BD%A0%E7%9A%84%E8%A7%84%E8%8C%83%E8%BF%9B%E8%A1%8C%E5%AE%A1%E6%9F%A5"><span class="toc-number">1.3.1.</span> <span class="toc-text">根据你的规范进行审查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8-Stop-hook-%E5%BC%BA%E5%88%B6%E6%89%A7%E8%A1%8C%E6%A3%80%E6%9F%A5"><span class="toc-number">1.3.2.</span> <span class="toc-text">使用 Stop hook 强制执行检查</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%BA%E5%88%B6%E6%89%A7%E8%A1%8C%E4%B8%8D%E8%83%BD%E6%9C%89%E4%BE%8B%E5%A4%96%E7%9A%84%E8%A7%84%E5%88%99"><span class="toc-number">1.4.</span> <span class="toc-text">强制执行不能有例外的规则</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8-hooks-%E5%BC%BA%E5%88%B6%E6%89%A7%E8%A1%8C%E6%AD%A5%E9%AA%A4"><span class="toc-number">1.4.1.</span> <span class="toc-text">使用 hooks 强制执行步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E6%9D%83%E9%99%90%E8%A7%84%E5%88%99%E5%92%8C%E6%B2%99%E7%9B%92%E9%99%90%E5%88%B6%E8%AE%BF%E9%97%AE"><span class="toc-number">1.4.2.</span> <span class="toc-text">使用权限规则和沙盒限制访问</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%89%E6%8B%A9%E8%A7%84%E5%88%99%E7%9A%84%E9%80%82%E7%94%A8%E5%AF%B9%E8%B1%A1"><span class="toc-number">1.4.3.</span> <span class="toc-text">选择规则的适用对象</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%94%B9%E9%BB%98%E8%AE%A4%E8%AE%BE%E7%BD%AE"><span class="toc-number">1.5.</span> <span class="toc-text">更改默认设置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9B%B4%E6%94%B9%E6%9D%83%E9%99%90%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.5.1.</span> <span class="toc-text">更改权限模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9B%B4%E6%94%B9%E6%A8%A1%E5%9E%8B%E5%92%8C%E6%80%9D%E8%80%83%E5%BC%BA%E5%BA%A6%EF%BC%88Effort%EF%BC%89"><span class="toc-number">1.5.2.</span> <span class="toc-text">更改模型和思考强度（Effort）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%86%E8%A7%A3%E5%AD%90%E4%BB%A3%E7%90%86%EF%BC%88Subagent%EF%BC%89%E7%9A%84%E6%88%90%E6%9C%AC"><span class="toc-number">1.5.3.</span> <span class="toc-text">了解子代理（Subagent）的成本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A7%E5%88%B6%E6%88%90%E6%9C%AC%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-number">1.5.4.</span> <span class="toc-text">控制成本与上下文</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E5%AF%BC%E4%BC%9A%E8%AF%9D%E6%96%B9%E5%90%91"><span class="toc-number">1.6.</span> <span class="toc-text">引导会话方向</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%A9-Claude-%E5%9C%A8%E4%BD%A0%E4%B8%8D%E5%9C%A8%E6%97%B6%E8%87%AA%E8%A1%8C%E8%BF%90%E8%A1%8C"><span class="toc-number">1.7.</span> <span class="toc-text">让 Claude 在你不在时自行运行</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%8E%E8%84%9A%E6%9C%AC%E8%BF%90%E8%A1%8C-Claude"><span class="toc-number">1.7.1.</span> <span class="toc-text">从脚本运行 Claude</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%89%E8%AE%A1%E5%88%92%E6%88%96%E4%BA%8B%E4%BB%B6%E5%90%AF%E5%8A%A8%E8%BF%90%E8%A1%8C"><span class="toc-number">1.7.2.</span> <span class="toc-text">按计划或事件启动运行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B6%E8%A1%8C%E8%BF%90%E8%A1%8C%E4%BC%9A%E8%AF%9D"><span class="toc-number">1.7.3.</span> <span class="toc-text">并行运行会话</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%A0%E5%8F%AF%E4%BB%A5%E5%81%9C%E6%AD%A2%E7%9A%84%E5%81%9A%E6%B3%95"><span class="toc-number">1.8.</span> <span class="toc-text">你可以停止的做法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%BA%90"><span class="toc-number">1.9.</span> <span class="toc-text">相关资源</span></a></li></ol></li></ol>
+</div>
+</div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/%E8%BF%A6%E6%91%A9.jpg" data-sizes="auto" alt="Kenja" class="lazyload">
+  <div class="sidebar-author-name">Kenja</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">13</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">7</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">14</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/kenjayukari itemprop="url" target="_blank" aria-label="github" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/ itemprop="url" target="_blank" aria-label="bilibili" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-pixiv sidebar-social-icon">
+      <a href=https://www.pixiv.net/users/119815951 itemprop="url" target="_blank" aria-label="pixiv" rel="noopener nofollow noreferrer"></a>
+    </div>
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+</div>
+</div>
+        <div class="sidebar-btn-wrapper" style="position:static">
+          <div class="sidebar-toc-btn current"></div>
+          <div class="sidebar-common-btn"></div>
+        </div>
+    </div>
+  </div>
+  <div class="sidebar-widget">
+  </div>
+  </div>
+</aside>
+
+          <section id="main" aria-label="Main content"><article id="post-Claude Code 最佳实践" class="h-entry article" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner" data-aos="fade-up">
+    <div class="article-meta">
+      <div class="article-date">
+  <span class="article-date-link icon-calendar" data-aos="zoom-in">
+    <time datetime="2026-12-18T16:00:00.000Z" itemprop="datePublished">2026-12-19</time>
+    <time style="display: none;" id="post-update-time">2026-12-19</time>
+  </span>
+</div>
+
+    </div>
+    
+    <div class="hr-line"></div>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+        <ul>
+<li>出处：<a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code - Claude Code Docs</a><ul>
+<li>对该文档仅做了翻译</li>
+</ul>
+</li>
+</ul>
+<h1 id="Claude-Code-最佳实践"><a href="#Claude-Code-最佳实践" class="headerlink" title="Claude Code 最佳实践"></a>Claude Code 最佳实践</h1><blockquote>
+<p>让 Claude Code 发挥更大作用：告诉 Claude 它看不到的信息、给它可运行的检查项，并强制执行不可破例的规则。</p>
+</blockquote>
+<p>Claude Code 的设计理念是，在大多数情况下，你在新会话中输入的第一个普通提示词无需任何额外配置就能把事情做对。</p>
+<p>例如：</p>
+<ul>
+<li><p>为了让命令无需你逐一批准即可运行，新的终端和 VS Code 会话默认以 auto 模式启动。</p>
+</li>
+<li><p>为了在独立工作并行推进时让你的主对话保持聚焦，Claude 会委派给子代理（subagent），并仅在必要时向你确认。</p>
+</li>
+<li><p>为了让长会话持续进行而无需你手动管理，对话会在上下文窗口填满前自动压缩（compact）。</p>
+</li>
+</ul>
+<p>本文介绍当默认设置无法满足需求时该如何应对。这通常发生在你的项目包含一些 Claude 仅从代码中无法看到的知识、规则或约束时：</p>
+<ul>
+<li><p>存在于某人脑海中的部署流程</p>
+</li>
+<li><p>绝对不能被读取的文件</p>
+</li>
+<li><p>任何任务在算作“完成”前必须通过的检查</p>
+</li>
+<li><p>需要严格控制的预算上限</p>
+</li>
+</ul>
+<p>没有任何默认设置能预先知道你项目的这些情况，因此，你在这些方面做一点配置就能带来很大回报。</p>
+<p>当一次会话没有按你预期的方式进行时，几乎总是以下原因之一：</p>
+<ul>
+<li><p><strong>Claude 构建的东西与你的想法不同，或者它在每次会话开始时都要重新摸索同一件事。</strong> 它缺少从读取仓库中无法获取的信息。请参阅<a target="_blank" rel="noopener" href="https://www.google.com/url?sa=E&q=%23%E5%91%8A%E8%AF%89-claude-%E5%AE%83%E7%9C%8B%E4%B8%8D%E5%88%B0%E7%9A%84%E4%BF%A1%E6%81%AF">告诉 Claude 它看不到的信息</a>。</p>
+</li>
+<li><p><strong>Claude 说它完成了，但实际上并没有完全做好</strong>，通常是因为它没有办法检查自己的工作。请参阅<a target="_blank" rel="noopener" href="https://www.google.com/url?sa=E&q=%23%E7%BB%99-claude-%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5%E9%A1%B9">给 Claude 一个可运行的检查项</a>。</p>
+</li>
+<li><p><strong>Claude 做了在这个仓库中绝不允许发生的事，或者跳过了必须始终执行的步骤。</strong> 仅靠提示词无法保证这两点。请参阅<a target="_blank" rel="noopener" href="https://www.google.com/url?sa=E&q=%23%E5%BC%BA%E5%88%B6%E6%89%A7%E8%A1%8C%E4%B8%8D%E8%83%BD%E6%9C%89%E4%BE%8B%E5%A4%96%E7%9A%84%E8%A7%84%E5%88%99">强制执行不能有例外的规则</a>。</p>
+</li>
+<li><p><strong>Claude 做对了，但花费的时间、token 或权限确认弹窗超出了任务本身的价值。</strong> 请参阅<a target="_blank" rel="noopener" href="https://www.google.com/url?sa=E&q=%23%E6%9B%B4%E6%94%B9%E9%BB%98%E8%AE%A4%E8%AE%BE%E7%BD%AE">更改默认设置</a>。</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://www.google.com/url?sa=E&q=%23%E8%AE%A9-claude-%E5%9C%A8%E4%BD%A0%E4%B8%8D%E5%9C%A8%E6%97%B6%E8%87%AA%E8%A1%8C%E8%BF%90%E8%A1%8C">让 Claude 在你不在时自行运行</a>将这四个要点应用于无人值守的运行；<a target="_blank" rel="noopener" href="https://www.google.com/url?sa=E&q=%23%E4%BD%A0%E5%8F%AF%E4%BB%A5%E5%81%9C%E6%AD%A2%E7%9A%84%E5%81%9A%E6%B3%95">你可以停止的做法</a>列出了那些因当前模型能力提升而不再必要的旧建议。</p>
+<p>整个团队的设置请参见单独页面：<strong>为你的组织设置 Claude Code</strong>。</p>
+<hr>
+<h2 id="确定性与非确定性指令"><a href="#确定性与非确定性指令" class="headerlink" title="确定性与非确定性指令"></a>确定性与非确定性指令</h2><p>你给 Claude Code 的每一条指令都属于以下两种之一：</p>
+<ul>
+<li><p><strong>非确定性（Non-deterministic）</strong>：你写下指令，由 Claude（模型）去阅读。这可以是你的提示词、CLAUDE.md 或技能（skill）。随后模型决定如何处理这些信息。它通常会遵循你的命令，而且当前模型在没有太多上下文的情况下也能很好地理解你的意图，但无法保证它每次都一定会遵守你的指令。</p>
+</li>
+<li><p><strong>确定性（Deterministic）</strong>：你配置好指令，由 Claude Code（执行框架）强制执行。这可以是钩子（hook）、拒绝规则（deny rule）或托管设置（managed setting）。无论模型决定做什么，Claude Code 每次都会应用这些规则。</p>
+</li>
+</ul>
+<p>Claude Code 中的大多数功能都同时具备这两种形式：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>管控维度</td>
+<td>非确定性（由 Claude 决定）</td>
+<td>确定性（由 Claude Code 强制执行）</td>
+</tr>
+<tr>
+<td><strong>做什么</strong></td>
+<td>你的提示词、CLAUDE.md、Claude 自行启用的技能</td>
+<td>Hooks，以及仅限你本人手动启动的技能</td>
+</tr>
+<tr>
+<td><strong>能碰什么</strong></td>
+<td>auto 模式的分类器</td>
+<td>拒绝规则（Deny rules）、严格模式下的沙盒、托管设置</td>
+</tr>
+<tr>
+<td><strong>何时算完成</strong></td>
+<td>要求提供证据、&#x2F;goal、&#x2F;code-review</td>
+<td>测试、类型检查、Stop hook、CI</td>
+</tr>
+<tr>
+<td><strong>花费多少</strong></td>
+<td>思考强度（Effort）级别、Claude 自身的节奏</td>
+<td>配合 -p 使用 –max-turns 或 –max-budget-usd、你设置的消费上限</td>
+</tr>
+<tr>
+<td><strong>谁有最终决定权</strong></td>
+<td>Claude 对所做工作的总结</td>
+<td>分支保护、批准合并的人</td>
+</tr>
+</tbody></table>
+<p>在大多数情况下，你会希望由 Claude 来做决定。几乎每条准则都有例外，而当前模型很擅长阅读眼前的代码，并判断某条准则是否适合当前情况。面对实际的代码时，Claude 通常比你事先写好的规则更适合做出这种判断。</p>
+<p>确定性指令则用于确保某些事情<strong>必定发生</strong>（或<strong>绝不发生</strong>），无论模型如何决定。这不一定是什么大事——auto 模式本身就会拦截诸如生产环境部署或强行覆盖他人工作的 force push 等重大风险操作。它通常是针对你项目的具体要求，而且可以非常细微：</p>
+<ul>
+<li><p>绝不修改 src&#x2F;gen&#x2F; 中生成的客户端代码</p>
+</li>
+<li><p>每次创建文件后务必运行许可证头（license-header）脚本</p>
+</li>
+</ul>
+<p>你原本可以把这两条写在 CLAUDE.md 或提示词里，Claude 几乎每次都会遵守。但无论你措辞多么强烈，Claude 在某一轮对话中是否遵守那行文字，依然由 Claude 自己决定。</p>
+<p>如果你不断在 CLAUDE.md 的某一行上加重语气，而 Claude 还是会漏掉它，这就说明这行规则应该放进 hook 里。反之亦然：如果你为仅属于偏好的事项配置了 hook，请删掉它们，让 Claude 自己决定。</p>
+<hr>
+<h2 id="告诉-Claude-它看不到的信息"><a href="#告诉-Claude-它看不到的信息" class="headerlink" title="告诉 Claude 它看不到的信息"></a>告诉 Claude 它看不到的信息</h2><blockquote>
+<p>只写下 Claude 通过阅读仓库找不到的信息，或者它在每次会话中都要花时间重新摸索的信息。</p>
+</blockquote>
+<p>Claude 在每项任务开始时都会阅读你的代码，且当前模型非常擅长这一点。它们能找出你的文件布局、编码约定、测试框架以及现有组件的构建方式，通常比你口头解释还要快。这意味着 Claude 已经知道你可能会忍不住想写下来告诉它的大部分内容。</p>
+<p>它找不到的是那些从未出现在仓库里的信息：</p>
+<ul>
+<li><p>团队在某次会议上做出的决定</p>
+</li>
+<li><p>只存在于某个人脑海中的部署流程</p>
+</li>
+<li><p>集成测试所需的环境变量</p>
+</li>
+</ul>
+<p>还有一些信息虽然在仓库里，但需要花几分钟去翻找，于是 Claude 在每次会话开始时都得重新翻一遍。</p>
+<p>在为 Claude 写下任何内容之前，可以先做个小测试：</p>
+<ol>
+<li><p>它通过阅读代码能找到这个信息吗？</p>
+</li>
+<li><p>它真的会去看吗？</p>
+</li>
+</ol>
+<p>如果两个答案都是“是”，那就别写了。</p>
+<h3 id="写出具体的提示词"><a href="#写出具体的提示词" class="headerlink" title="写出具体的提示词"></a>写出具体的提示词</h3><p>具体的提示词之所以有效，道理是一样的：它给了 Claude 它尚未掌握的信息。如果你能在一开始就指明文件、描述症状，并说明“修好”是什么样子，通常能省去后面好几轮的纠正。</p>
+<p>对于两种合理方案之间的偏好也是如此：Claude 无法从代码中读出你的偏好，因此如果你在意它选哪一种，请提前说明。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不要这样写</td>
+<td>试试这样写</td>
+</tr>
+<tr>
+<td>“fix the login bug”（修复登录 bug）</td>
+<td>“users report login fails after the session times out. look at token refresh in src&#x2F;auth&#x2F;, write a failing test that reproduces it, then fix it”（用户反馈会话超时后登录失败。查看 src&#x2F;auth&#x2F; 中的 token 刷新逻辑，先写一个能复现该问题的失败测试，然后再修复它）</td>
+</tr>
+<tr>
+<td>“add a calendar widget”（添加一个日历组件）</td>
+<td>“follow the pattern in HotDogWidget.php and build a calendar widget that lets you pick a month and page between years. no new libraries”（参照 HotDogWidget.php 的模式构建一个日历组件，支持选择月份和按年翻页。不要引入新库）</td>
+</tr>
+</tbody></table>
+<p>如果你手头已经有 Claude 需要的东西，直接交给它，而不是口头描述：</p>
+<ul>
+<li><p><strong>文件</strong>：输入 @ 加上路径，将文件内容包含在你的消息中。</p>
+</li>
+<li><p><strong>图片</strong>：将设计稿或报错截图直接粘贴到提示词中。</p>
+</li>
+<li><p><strong>命令输出</strong>：通过 shell 管道传给它，例如 cat error.log | claude -p “what’s going on here”。</p>
+</li>
+</ul>
+<p>像 think step by step（一步步思考）或 be thorough（务必全面）这样的短语只是普通提示词文本，而不是关键词。控制 Claude 思考深度的主要开关是思考强度（effort level），详见<a target="_blank" rel="noopener" href="https://www.google.com/url?sa=E&q=%23%E6%9B%B4%E6%94%B9%E6%A8%A1%E5%9E%8B%E5%92%8C%E6%80%9D%E8%80%83%E5%BC%BA%E5%BA%A6-effort">更改模型和思考强度</a>。这类措辞仍能在当前 effort 设置范围内轻微推动 Claude，但无法突破该设置的上限。</p>
+<p>有一个短语依然很有用，那就是 be ambitious（大胆放开去做 &#x2F; 考虑周全些）。由于 Claude 看不到你期望的完整度有多高，它往往会保守地理解需求，只构建满足要求的最小实现。当你希望得到更完整的版本——包括处理边界情况和顺理成章的后续联动功能——请直接告诉它：</p>
+<p>Text</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">build the settings page from the mockup. be ambitious: empty and error states, the save flow wired up, keyboard navigation, not just the layout</span><br></pre></td></tr></table></figure>
+
+<p>（根据设计稿构建设置页面。放开去做：包含空状态和错误状态、接通保存流程、支持键盘导航，而不仅仅是搭个布局。）</p>
+<p>这是在告诉 Claude 关于**范围（scope）**的信息——只有你知道的范围，而不是要求它“思考得多努力”。</p>
+<p>当你处于探索阶段、而非修复特定问题时，像 what would you improve in this file?（你会如何改进这个文件？）这样宽泛的提示词完全没问题。你只需要在过程中多做一些引导和纠正，这就是相应的权衡。</p>
+<h3 id="先和-Claude-头脑风暴"><a href="#先和-Claude-头脑风暴" class="headerlink" title="先和 Claude 头脑风暴"></a>先和 Claude 头脑风暴</h3><p>当你还不完全确定自己想要什么时，不必在发提示词前把所有细节都想清楚。可以让 Claude 先来采访你：</p>
+<p>Text</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">I want to add rate limiting to the public API but haven&#x27;t thought it through yet. Interview me until you could write the spec, then write it to SPEC.md.</span><br></pre></td></tr></table></figure>
+
+<p>（我想为公共 API 添加限流，但还没想透彻。请你不断向我提问，直到你能写出完整规格说明为止，然后将其写入 SPEC.md。）</p>
+<p>Claude 会针对你还没敲定的部分提出多项选择题：按用户限流还是按密钥限流、超出限制的请求如何处理、哪些内容不在范围内。它会一直提问，直到所有答案能拼成一份完整的规格说明。</p>
+<p>一旦 SPEC.md 生成，请开启一个<strong>新会话</strong>来基于它进行构建，这样开发工作就能从一个干净的上下文和明确的“完成定义”开始。这个文件也是你在<a target="_blank" rel="noopener" href="https://www.google.com/url?sa=E&q=%23%E7%BB%99-claude-%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5%E9%A1%B9">给 Claude 一个可运行的检查项</a>中用来让审查者对照检查的依据。</p>
+<h3 id="保持-CLAUDE-md-简短"><a href="#保持-CLAUDE-md-简短" class="headerlink" title="保持 CLAUDE.md 简短"></a>保持 CLAUDE.md 简短</h3><p>Claude Code 会在每次会话中加载 CLAUDE.md，这意味着其中的每一行都会在每项任务中占用 Claude 的一点注意力，无论它是否与当前任务相关。正因如此，这个文件只在仅包含 Claude 无法自行从代码中推断出的内容时效果最好：</p>
+<ul>
+<li><p><strong>如何在本仓库中验证工作</strong>：确切的测试、类型检查和 lint 命令，以及如何运行单个测试文件</p>
+</li>
+<li><p><strong>代码中容易误导人的地方</strong>：随处可见但新代码绝不能效仿的旧模式，或者看似未用但实际仍在运行的目录</p>
+</li>
+<li><p><strong>仓库中未体现的决策</strong>：团队选用了哪个错误处理辅助函数、如何部署、哪些变更需要迁移审查</p>
+</li>
+<li><p><strong>你已经纠正过两次的事情</strong></p>
+</li>
+</ul>
+<p>能够通过上述检验的 CLAUDE.md 会非常简短：</p>
+<p>Markdown</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"># Commands</span><br><span class="line">- Install: pnpm install</span><br><span class="line">- Run one test file: pnpm vitest run path/to/file.test.ts</span><br><span class="line">- Typecheck: pnpm tsc --noEmit</span><br><span class="line"></span><br><span class="line"># Conventions</span><br><span class="line">- Use the error helpers in src/lib/errors.ts, never throw raw strings</span><br><span class="line">- src/legacy/ is still live but don&#x27;t copy its patterns into new code</span><br><span class="line"></span><br><span class="line"># Gotchas</span><br><span class="line">- Integration tests need DATABASE_URL set, see .env.example</span><br></pre></td></tr></table></figure>
+
+<p>在会话中运行 &#x2F;context all，可以确认 Claude 是否已加载该文件。</p>
+<p>注意，这里的类型检查那一行只写了命令。Claude 需要知道这个命令，才能在工作过程中检查自己的代码。如果你还想让 Claude Code 在 Claude 结束前<strong>强制</strong>确保类型检查通过，那是 Stop hook 的工作。在这个文件里写一句 Always typecheck before you finish 大多数时候有效，但不是每一次都有效。</p>
+<p>你不必从零开始编写这个文件：</p>
+<ul>
+<li><p>&#x2F;init 会根据你的代码库生成一个初始版本。之后的主要工作就是做减法。记忆指南（memory guide）建议将行数控制在 200 行以内。</p>
+</li>
+<li><p>&#x2F;doctor 会建议删掉那些 Claude 已经能从代码中自己看出来的内容。</p>
+</li>
+<li><p>&#x2F;doctor prompt-audit 会标出那些为旧模型编写的、指向已不存在文件的、或彼此矛盾的指令。</p>
+</li>
+</ul>
+<p>你的个人偏好应放在 CLAUDE.local.md 而不是 CLAUDE.md 中，并将该文件添加到 .gitignore 中，使其保留在仓库之外。</p>
+<p>如果 Claude 总是忽略 CLAUDE.md 中的某一行，加上 IMPORTANT 往往解决不了问题。要么是文件已经长到让那一行被淹没了，要么是那一行属于不能有例外的规则——如果是后者，它就应该放在 hook 里。</p>
+<h3 id="将规则限定在代码库的某一部分"><a href="#将规则限定在代码库的某一部分" class="headerlink" title="将规则限定在代码库的某一部分"></a>将规则限定在代码库的某一部分</h3><p>如果某条规则只适用于代码库的某一部分，请将其放入 .claude&#x2F;rules&#x2F; 中，并加上 paths: 过滤器，这样它只会在 Claude 实际在该区域工作时加载。例如，下面这个 .claude&#x2F;rules&#x2F;api.md 只针对 src&#x2F;api&#x2F; 下的 TypeScript 文件加载：</p>
+<p>Markdown</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">paths:</span><br><span class="line">  - &quot;src/api/**/*.ts&quot;</span><br><span class="line">---</span><br><span class="line">- Validate request bodies with the zod schemas in src/api/schemas/, don&#x27;t hand-roll checks</span><br><span class="line">- Every new endpoint needs an entry in openapi.yaml, CI fails without it</span><br></pre></td></tr></table></figure>
+
+<h3 id="将团队流程放入技能（Skills）中"><a href="#将团队流程放入技能（Skills）中" class="headerlink" title="将团队流程放入技能（Skills）中"></a>将团队流程放入技能（Skills）中</h3><p>更强大的模型懂得更多工程知识，但它不知道你们团队如何发布版本、你们的故障应急手册（incident runbook）写了什么，或者你们希望 API 文档怎么写。这类知识适合放在技能（skill）里：即保存在 .claude&#x2F;skills&#x2F;<name>&#x2F;SKILL.md 中的流程或团队知识片段。</p>
+<p>对于这类内容，技能也比 CLAUDE.md 更节省上下文。对于 Claude 可以自行启动的技能，它在每次会话中只看到名称和描述，只有在当前任务需要时才会读取完整文件。将冗长的发布流程放在技能中，就不会像放在 CLAUDE.md 里那样拖累你毫不相干的 bug 修复任务。</p>
+<p>CLAUDE.md 的原则同样适用于技能：只写 Claude 自己找不到的东西。</p>
+<p>对于带有副作用的工作流——比如真正执行版本发布——请添加 disable-model-invocation: true。这样 Claude 就无法自行启动该技能，只有当你自己输入 &#x2F;release 时才会运行。保存为 .claude&#x2F;skills&#x2F;release&#x2F;SKILL.md 后，它看起来可能像这样：</p>
+<p>Markdown</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">name: release</span><br><span class="line">description: Cut a new release. Bumps the version, writes the changelog entry, tags it and pushes the tag so CI can publish.</span><br><span class="line">disable-model-invocation: true</span><br><span class="line">---</span><br><span class="line">1. Make sure you&#x27;re on main with a clean tree. If not, stop and ask.</span><br><span class="line">2. Run `pnpm changeset version` and commit the result.</span><br><span class="line">3. Summarize the PRs merged since the last tag into CHANGELOG.md, one line each, user-facing changes only.</span><br><span class="line">4. Tag `v&lt;new version&gt;` and push the tag. CI publishes from there, never publish from your machine.</span><br></pre></td></tr></table></figure>
+
+<h3 id="连接-Claude-所需的工具"><a href="#连接-Claude-所需的工具" class="headerlink" title="连接 Claude 所需的工具"></a>连接 Claude 所需的工具</h3><p>有些 Claude 看不到的信息完全存在于另一个系统中，比如你的问题追踪系统（issue tracker）或错误监控面板。如果该系统有 CLI 工具，这通常是最简单的接入方式。例如，只要安装并登录了 gh，Claude 无需你任何解释就能创建 Pull Request 并读取审查评论。对于它以前没见过的 CLI，让它看看 –help 就够了。</p>
+<p>对于没有 CLI 的系统，可以使用 MCP。在 shell 中添加一个服务器：</p>
+<p>Bash</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">claude mcp add --transport http notion https://mcp.notion.com/mcp</span><br></pre></td></tr></table></figure>
+
+<p>随后该服务器会出现在会话内的 &#x2F;mcp 中。已连接的服务器即使在你不使用它们时也会将其工具名称和说明添加到上下文中，因此在不需要时值得把它们关掉。</p>
+<p>如果你使用静态类型语言，代码智能插件（code intelligence plugin）可以让 Claude 直接跳转到定义处，而不必通读大量文件去寻找。</p>
+<hr>
+<h2 id="给-Claude-一个可运行的检查项"><a href="#给-Claude-一个可运行的检查项" class="headerlink" title="给 Claude 一个可运行的检查项"></a>给 Claude 一个可运行的检查项</h2><p>Claude 会在工作“看起来完成”时停下来。如果它没有可以运行的东西来判断工作是否<strong>真的</strong>完成，它就只能依赖“看起来完成”。在实际操作中，这等于让你自己当测试套件，每一个错误都会留在那里直到你碰巧注意到为止。</p>
+<p>如果你给它一个能返回成功（pass）或失败（fail）的检查项，Claude 就能自己闭环：它做出修改、运行检查，如果哪里坏了就读取输出并修复，然后再次运行检查。</p>
+<blockquote>
+<p>给 Claude 一个能运行且返回通过或失败的东西。一旦有了它，Claude 就能自己持续推进，而你不必一直盯着。</p>
+</blockquote>
+<p>这个检查项几乎可以是任何东西，只要 Claude 能读取结果：</p>
+<ul>
+<li><p>一个测试文件</p>
+</li>
+<li><p>一次构建的退出码（exit code）</p>
+</li>
+<li><p>一个代码检查器（linter）</p>
+</li>
+<li><p>一个将输出与基准文件（fixture）做对比的脚本</p>
+</li>
+<li><p>一张与设计稿对比的浏览器截图</p>
+</li>
+</ul>
+<p>如果你的仓库里已经有了其中之一，那么 CLAUDE.md 中最有用的一行就是运行它的命令。</p>
+<p>检查的严格程度由你决定。选项范围从由 Claude 自行决定，一直到由 Claude Code 强制执行：</p>
+<ul>
+<li><p><strong>在提示词中</strong>：run the auth tests after, and keep going until they pass（之后运行 auth 测试，并一直修改直到通过）。由 Claude 自己决定何时满意。这适用于任何任务，立即可用，无需配置。</p>
+</li>
+<li><p><strong>作为目标（goal）</strong>：&#x2F;goal all tests in tests&#x2F;auth pass and lint is clean 会设定一个条件，每轮对话结束后由另一个模型对照对话检查该条件，未满足前 Claude 会继续工作。你在自己交互的会话中很少需要这个。它主要对长时间后台运行很有用——后台运行时 Claude 有时会在还有未完成项的情况下以一份进度总结结束当前轮次，而 goal 会让它回去继续做。</p>
+</li>
+<li><p><strong>作为 Stop hook</strong>：每当 Claude 试图结束当前轮次时，Stop hook 会运行你的脚本；如果脚本以退出码 2 退出，就会把 Claude 打回去继续工作。这种方式由 Claude Code（执行框架）强制执行，但也存在例外情况，例如达到拦截次数上限，或输出符合你 schema 的结构化内容。下方有一个示例。</p>
+</li>
+<li><p><strong>由没有写这段代码的人审查</strong>：在终端中，&#x2F;code-review 会在一个没看过你对话历史的新子代理中审查 diff。</p>
+</li>
+</ul>
+<p>无论使用哪种方式，都要向 Claude <strong>索要证据</strong>：它运行的命令及其输出，或者截图。单说一句“所有测试均已通过”毫无用处，阅读输出比你自己重新跑一遍检查要快得多。对于你当时没有盯着的会话，这也是你唯一能拿到的证据。</p>
+<p>一旦 Claude 说它完成了，你还可以在会话中运行 &#x2F;verify，让 Claude 构建并运行应用并查看结果。这能抓出单元测试和类型检查会漏掉的那类问题。</p>
+<h3 id="根据你的规范进行审查"><a href="#根据你的规范进行审查" class="headerlink" title="根据你的规范进行审查"></a>根据你的规范进行审查</h3><p>如果你更希望审查对照你的计划来检查工作，而不是泛泛地找 bug，可以自己编写审查提示词：</p>
+<p>Text</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">use a subagent to review the rate limiter diff against SPEC.md, check every requirement is implemented and the listed edge cases have tests, report gaps that affect correctness and skip style</span><br></pre></td></tr></table></figure>
+
+<p>（使用子代理对照 SPEC.md 审查限流器的 diff，检查每项需求是否都已实现、列出的边界情况是否都有测试，只报告影响正确性的缺失项，跳过代码风格问题。）</p>
+<p>不要删掉“跳过代码风格（skip style）”那部分。被要求找问题的审查者总会找出点什么来。如果你把每条发现的问题都改掉，最终就会多出一堆过度抽象层和针对不可能发生情况的测试。</p>
+<h3 id="使用-Stop-hook-强制执行检查"><a href="#使用-Stop-hook-强制执行检查" class="headerlink" title="使用 Stop hook 强制执行检查"></a>使用 Stop hook 强制执行检查</h3><p>类型检查规则的 Stop hook 版本只需在 .claude&#x2F;settings.json 中写几行配置。退出码 2 用于阻止结束。命令打印到 stderr 的任何内容都会作为“尚不能结束的原因”返回给 Claude，这就是为什么下面把编译器输出重定向到了 stderr：</p>
+<p>JSON</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;hooks&quot;: &#123;</span><br><span class="line">    &quot;Stop&quot;: [</span><br><span class="line">      &#123;</span><br><span class="line">        &quot;hooks&quot;: [</span><br><span class="line">          &#123; &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;pnpm tsc --noEmit 1&gt;&amp;2 || exit 2&quot; &#125;</span><br><span class="line">        ]</span><br><span class="line">      &#125;</span><br><span class="line">    ]</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>要验证它是否生效，可以让 Claude 做一个会破坏类型的修改：它不会直接结束，而是会收到编译器报错并继续修改，直到 tsc 通过。如果该 hook 连续 8 次阻止结束且期间没有任何工具调用，Claude Code 会覆盖下一次拦截并结束该轮次。如需提高该上限，可设置环境变量 CLAUDE_CODE_STOP_HOOK_BLOCK_CAP。</p>
+<hr>
+<h2 id="强制执行不能有例外的规则"><a href="#强制执行不能有例外的规则" class="headerlink" title="强制执行不能有例外的规则"></a>强制执行不能有例外的规则</h2><blockquote>
+<p>如果某件事必须每次都发生，请把它做成 hook、拒绝规则或托管设置。CLAUDE.md 是用来放指导准则的，Claude 有权判定某条准则在当前情况下不适用。</p>
+</blockquote>
+<p>举三个你今天可能写在 CLAUDE.md 里的规则：绝不读取 .env、每次编辑后务必运行格式化工具、不要碰 migrations 文件夹。Claude 几乎每次都会遵守这些规则。对于那些“几乎每次”还不够的少数规则，请将它们移出 CLAUDE.md，放进由 Claude Code（执行框架）自行应用的配置中。从此以后，结果就不再取决于模型是否记得或如何决定了。</p>
+<h3 id="使用-hooks-强制执行步骤"><a href="#使用-hooks-强制执行步骤" class="headerlink" title="使用 hooks 强制执行步骤"></a>使用 hooks 强制执行步骤</h3><p>Hooks 会在 Claude 循环的固定节点运行你指定的操作：工具调用之前或之后、Claude 尝试停止时、会话开始时等等。该操作可以是：</p>
+<ul>
+<li><p>一个 shell 命令（最常见的情况）</p>
+</li>
+<li><p>向 HTTP 端点发送 POST 请求</p>
+</li>
+<li><p>调用你某个 MCP 服务器上的工具</p>
+</li>
+<li><p>一个提示词（prompt）或代理（agent）hook，由另一个模型来做决定</p>
+</li>
+</ul>
+<p>提示词或代理 hook 会请求另一个模型来做决定，因此它也不是确定性的。要实现真正的强制执行，请使用 command、http 或 mcp_tool hook，并添加 onFailure: “block”，以便在 hook 本身崩溃或超时时也同样阻止该操作。例如，对于扫描提交中是否包含密钥的 hook，你宁可阻止提交，也不愿在扫描器宕机时让未扫描的提交蒙混过关。</p>
+<p>下面是作为 PostToolUse hook 的格式化规则。它会在每次 Edit 或 Write 之后运行，Claude 是否记得这条规则已经不再重要，因为执行它的不是 Claude：</p>
+<p>JSON</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;hooks&quot;: &#123;</span><br><span class="line">    &quot;PostToolUse&quot;: [</span><br><span class="line">      &#123;</span><br><span class="line">        &quot;matcher&quot;: &quot;Edit|Write&quot;,</span><br><span class="line">        &quot;hooks&quot;: [</span><br><span class="line">          &#123; &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;f=$(jq -r &#x27;.tool_input.file_path&#x27;) &amp;&amp; npx prettier --write --ignore-unknown \&quot;$f\&quot;&quot; &#125;</span><br><span class="line">        ]</span><br><span class="line">      &#125;</span><br><span class="line">    ]</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>要验证这个 hook，可以让 Claude 向 Prettier 格式化的文件中添加一行缩进糟糕的代码。保存后的文件在返回时缩进已经被自动修好了。若要同时格式化 Claude 通过 shell 命令（如 sed -i）修改的文件，可以添加一个扫描工作区已变更文件的 hook。</p>
+<p>migrations 规则则变成一个针对 migrations&#x2F; 路径以退出码 2 退出的 PreToolUse hook。让 Claude 写一个阻止编辑 migrations 文件夹的 hook，然后检查 &#x2F;hooks。为了同时阻止某些 shell 命令造成的编辑，再添加一条 Edit(.&#x2F;migrations&#x2F;<strong>) 拒绝规则。不过不要滥用：hook 是用来处理</strong>零例外**规则的，而像“优先使用具名导出（Prefer named exports）”这种规则有很多例外情况，因此它应该留在 CLAUDE.md 里。</p>
+<h3 id="使用权限规则和沙盒限制访问"><a href="#使用权限规则和沙盒限制访问" class="headerlink" title="使用权限规则和沙盒限制访问"></a>使用权限规则和沙盒限制访问</h3><p>权限规则决定了允许 Claude 运行、读取和抓取什么内容。deny（拒绝）规则在<strong>每一种权限模式</strong>下都有效，包括 auto 和 bypassPermissions，这正是为什么 .env 规则应该放在这里：</p>
+<p>JSON</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;permissions&quot;: &#123;</span><br><span class="line">    &quot;allow&quot;: [&quot;Bash(pnpm tsc --noEmit)&quot;],</span><br><span class="line">    &quot;ask&quot;: [&quot;Bash(git push *)&quot;],</span><br><span class="line">    &quot;deny&quot;: [&quot;Read(./.env)&quot;, &quot;Read(./.env.local)&quot;, &quot;Read(./secrets/**)&quot;]</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>要验证拒绝规则，可以让 Claude 用 Read 工具打开 .env。Claude Code 会拦截该调用。</p>
+<p>规则匹配的是<strong>工具调用</strong>，而不是意图，因此有必要了解其边界在哪里：</p>
+<ul>
+<li><p>Claude Code 也会将 Read 规则应用到部分 Bash 命令上，例如 cat .env。</p>
+</li>
+<li><p>该规则<strong>不适用于</strong>打开该文件的脚本。</p>
+</li>
+<li><p>除非开启了沙盒，否则针对某个域名的 WebFetch 拒绝规则对向同一域名发起的 curl 不起作用。</p>
+</li>
+</ul>
+<p>若要对文件系统或网络访问施加操作系统级别的限制，请在会话中使用 &#x2F;sandbox 开启沙盒。它会在 macOS、Linux 和 WSL2 上限制 Claude 的 shell 命令，并同时继承你的 Read 拒绝规则和 WebFetch(domain:…) 规则。</p>
+<p>默认情况下，Claude 仍可请求在沙盒之外重试被拦截的命令，该请求会走正常的权限审批流程。在 &#x2F;sandbox 的 <strong>Overrides</strong> 标签页中开启严格沙盒模式（Strict sandbox mode）即可关闭该重试请求。</p>
+<p>auto 模式是一个用于评判操作的分类器模型。它在这方面表现很好，但就像任何判断一样，它也可能出错。你还可以调整它把哪些操作视为高风险，你的组织也可以彻底关闭它，因此你的“绝不”规则应该放在拒绝规则或 hooks 中。</p>
+<h3 id="选择规则的适用对象"><a href="#选择规则的适用对象" class="headerlink" title="选择规则的适用对象"></a>选择规则的适用对象</h3><p>规则存放的位置决定了它对谁生效：</p>
+<ul>
+<li><p>.claude&#x2F;settings.local.json 和 ~&#x2F;.claude&#x2F;settings.json <strong>只属于你自己</strong>。当你对某条命令选择“是，且不再询问（Yes, and don’t ask again）”时，Claude Code 会将该规则保存到本地文件中。</p>
+</li>
+<li><p>.claude&#x2F;settings.json 及其中的 hooks <strong>属于整个仓库</strong>。一旦你提交它们，它们就会应用于在此仓库中工作的每个人。其中的 deny 规则立即生效；allow 规则会等到每个人接受该文件夹的信任对话框后才生效，工作区信任状态也决定了其中的 hooks 何时开始在他们的机器上运行。</p>
+</li>
+<li><p><strong>托管设置（Managed settings）属于整个组织</strong>。它们来自管理控制台、MDM 或 managed-settings.json 文件，任何个人设置文件都无法覆盖它们，这使它们成为安全团队策略的唯一可靠存放处。如果你是负责配置这些策略的人，请参阅<strong>为你的组织设置 Claude Code</strong>。</p>
+</li>
+</ul>
+<p>无论作用域是什么，请保持强制规则集小而精。每个 hook 和拒绝规则偶尔都会在不该触发时触发，而且必须有人去维护每一条规则。如果你发现自己写了四十条这样的规则，其中大部分可能只是本可以交给 Claude 自行权衡的偏好。</p>
+<hr>
+<h2 id="更改默认设置"><a href="#更改默认设置" class="headerlink" title="更改默认设置"></a>更改默认设置</h2><blockquote>
+<p>默认设置已经足够好用，除非某项任务花费了过多不必要的时间、token 或打断，否则无需去动它。遇到这种情况时，在会话中运行 &#x2F;usage 查看消耗都去哪儿了。</p>
+</blockquote>
+<p>一个新会话已经替你做好了几个决定：</p>
+<ul>
+<li><p>交互式终端和 VS Code 会话默认以 auto 模式启动。</p>
+</li>
+<li><p>在大多数套餐和提供商下，默认以中等思考强度（medium effort）运行 Claude Opus 5.5。</p>
+</li>
+<li><p>在认为有必要时，自动将工作委派给子代理。</p>
+</li>
+<li><p>随着对话增长，自动压缩对话。</p>
+</li>
+</ul>
+<p>大多数时候你根本不会去想这些设置。当某项任务确实花费过高时，原因通常是这四个之一。</p>
+<h3 id="更改权限模式"><a href="#更改权限模式" class="headerlink" title="更改权限模式"></a>更改权限模式</h3><p>权限范围的两端各有代价：</p>
+<ul>
+<li><p><strong>Manual（手动）模式</strong>：每处编辑和每条非只读命令都需要你亲自批准。很安全，但弹到第十次确认后，你就会开始不看内容直接点了，而且只要你离开键盘，一切就会停滞。</p>
+</li>
+<li><p><strong>bypassPermissions</strong>：批准除 deny 和 ask 规则之外的所有操作，这只适合在用完即弃的容器中使用。</p>
+</li>
+</ul>
+<p>auto 模式介于两者之间，也是交互式终端和 VS Code 会话的默认启动模式。Claude 无需因日常审批而停下，分类器模型会在操作运行前按固定顺序检查它们。它会重点关注那些你会希望人工拦下的操作：</p>
+<ul>
+<li><p>curl | bash</p>
+</li>
+<li><p>生产环境部署与数据库迁移</p>
+</li>
+<li><p>强行推送（force push）覆盖他人的工作</p>
+</li>
+<li><p>向外部端点发送敏感数据</p>
+</li>
+<li><p>看起来是由 Claude 读取到的外部内容（而非由你）驱动的操作</p>
+</li>
+</ul>
+<p>当 auto 模式拦截某项操作时，该操作会显示在 &#x2F;permissions 下的 <strong>Recently blocked</strong>（最近拦截）中，你可以在那里批准该操作以便 Claude 重试。连续拦截 3 次（或总计 20 次）后，auto 模式会暂停并退回到向你逐一询问的模式。</p>
+<p>沙盒仍然会约束它所包裹的 shell 命令。</p>
+<p>你也可以在对话中说 don’t push until I’ve reviewed（在我审查完之前不要推送），分类器会将其视为拦截信号。但它毕竟仍是模型在阅读对话记录，当对话被压缩时这句话可能会丢失，因此任何真正重要的限制都应该放进拒绝规则里。</p>
+<p>相反的问题是分类器反复拦截你工作环境中再正常不过的操作。与其每次手动批准，不如将其添加到 autoMode.allow 中，或在 autoMode 配置中描述你受信任的基础设施。这里使用自然语言而不是通配符模式，而且 &#x2F;auto-mode-setup 可以根据你的项目和近期会话为你起草 environment 部分：</p>
+<p>JSON</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;autoMode&quot;: &#123;</span><br><span class="line">    &quot;environment&quot;: [</span><br><span class="line">      &quot;$defaults&quot;,</span><br><span class="line">      &quot;Source control: github.com/example-org and every repo under it&quot;,</span><br><span class="line">      &quot;Trusted internal domains: *.internal.example.com&quot;</span><br><span class="line">    ],</span><br><span class="line">    &quot;allow&quot;: [</span><br><span class="line">      &quot;$defaults&quot;,</span><br><span class="line">      &quot;Deploying to the staging namespace is fine, it&#x27;s isolated from production and resets nightly&quot;</span><br><span class="line">    ]</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>请务必在你设置的每个列表中保留 “$defaults”，因为如果不保留，你的条目可能会替换该列表的内置规则，而不是追加到其中。你可能会因此丢失 environment 中的内置上下文、allow 中的例外规则，以及 soft_deny 中对强制推送和生产部署的拦截。</p>
+<p>autoMode 配置块也必须放在 ~&#x2F;.claude&#x2F;settings.json 而不是项目设置中，因为分类器会忽略项目设置里的 autoMode。</p>
+<p>如果你更希望在编辑或命令发生前先看到它，在会话中按 Shift+Tab 可以在权限模式之间循环切换（包括 Manual），或者在 shell 中使用 claude –permission-mode manual 启动。如果 Manual 模式询问得太频繁，&#x2F;fewer-permission-prompts 会扫描你最近的对话记录，找出常见的只读 Bash 和 MCP 调用，并将它们添加到 .claude&#x2F;settings.json 的允许列表（allowlist）中。</p>
+<h3 id="更改模型和思考强度（Effort）"><a href="#更改模型和思考强度（Effort）" class="headerlink" title="更改模型和思考强度（Effort）"></a>更改模型和思考强度（Effort）</h3><p>思考强度（Effort）是控制 Claude 思考时长的主要开关，它取代了过去人们用提示词措辞来实现的大部分效果。Claude Fable 5.2、Opus 5.5、Sonnet 5.5 和 Haiku 5.5 默认都处于 medium（中等），这对于范围明确的日常功能开发绰绰有余。在会话中使用 &#x2F;effort 调整它的常见时机：</p>
+<ul>
+<li><p><strong>调高（&#x2F;effort high 或 &#x2F;effort xhigh）</strong>：当做对与否取决于容易被忽略的细节时。想想看不是你写的代码里的 bug、不稳定的测试（flaky test），或者 Claude 必须找出旧数据结构所有读取方的 schema 变更。此时 Claude 会检查更多边界情况，并在回答前做更多验证，这就是额外时间和 token 的去处。</p>
+</li>
+<li><p><strong>调低（&#x2F;effort low）</strong>：当你在快速来回迭代并且本来就会审查每一步结果时——例如头脑风暴、初步草稿、跨越几个文件的重命名。Claude 会更快给出起点，而且既然每一步都由你掌舵，额外的深思熟虑除了让你多等一会儿之外，并不会改变太多结果。</p>
+</li>
+<li><p><strong>将 max 留给那些你想让 Claude 在没有你参与的情况下独立攻克的难题</strong>，例如挖掘安全漏洞。在普通任务上它往往会过度思考，导致答案花费更多，效果却未必比 high 更好。</p>
+</li>
+</ul>
+<p>当只有<strong>下一条消息</strong>需要深度思考时——比如日常工作中夹杂的一个棘手问题——请在该提示词中加上 ultrathink，而不要更改全局设置。</p>
+<p>至于模型本身，默认的 Opus 5.5 能很好地处理大多数编码任务，而 Sonnet 在日常任务上成本更低。要使用 Claude Fable 5.2，请运行 &#x2F;model fable。Haiku 非常适合执行简单工作的子代理。各套餐和提供商的完整列表请参见<strong>模型配置（Model configuration）</strong>。</p>
+<h3 id="了解子代理（Subagent）的成本"><a href="#了解子代理（Subagent）的成本" class="headerlink" title="了解子代理（Subagent）的成本"></a>了解子代理（Subagent）的成本</h3><p>Claude 会自主将任务委派给子代理：</p>
+<ul>
+<li><p>广泛的代码库搜索会交给内置的 Explore 代理。</p>
+</li>
+<li><p>当分叉模式（fork mode，默认开启）启用时，分支任务会被分叉出去。</p>
+</li>
+<li><p>它启动的子代理默认在后台运行，以便你的主对话继续推进。</p>
+</li>
+</ul>
+<p>你很少需要手动要求这些，但了解你得到了什么以及付出了什么成本很有帮助。</p>
+<p>子代理在以下情况中物有所值：</p>
+<ul>
+<li><p>同时运行互不依赖的工作，让整个任务更快完成</p>
+</li>
+<li><p>将冗长的输出（如完整测试运行或大范围搜索）留在主对话之外，否则这些输出会在接下来的整个会话里一直占着位置</p>
+</li>
+<li><p>获得一个没看过代码编写过程的独立审查者</p>
+</li>
+<li><p>给某个任务分配比主会话更少的工具，例如一个只能读取而不能编辑的审查者</p>
+</li>
+</ul>
+<p>它们消耗的主要是 <strong>token</strong>，因为每个子代理都会发送自己的请求，并且计入与你主对话相同的用量额度。有时也会消耗<strong>时间</strong>：一个全新的子代理必须先收集你当前对话中已经拥有的上下文，因此最终可能比在当前会话直接做还要慢。</p>
+<p>而且默认情况下，它只是在同一个任务上运行相同的模型（或更小的模型）。你能从中获得并行性或一双全新的眼睛，但不会得到更聪明的答案。</p>
+<p>为了减少子代理的开销：</p>
+<ul>
+<li><p>如果子代理的工作很简单（例如收集导入某个模块的文件，或检查文档中的链接），在子代理定义中设置 model: haiku。这类工作不需要更大的模型，而 Haiku 每次请求的成本低得多。</p>
+</li>
+<li><p>要求返回简短的摘要，免得二十条结果还是把你的上下文塞满。</p>
+</li>
+<li><p>检查 &#x2F;usage，看看每种类型的子代理占用了多少用量，从而判断哪些是物有所值的。</p>
+</li>
+<li><p>在 .claude&#x2F;agents&#x2F; 中为自定义子代理仅授予 tools: Read, Grep, Glob。这样它就成了一个无法编辑任何内容的审查者，而且该限制是由 Claude Code 强制执行的，而不是靠提示词请求。</p>
+</li>
+</ul>
+<p>这个审查者只需一个简短的文件 .claude&#x2F;agents&#x2F;reviewer.md：</p>
+<p>Markdown</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">name: reviewer</span><br><span class="line">description: Reviews changed files against the spec they were built from. Use after implementing a feature, before opening the PR.</span><br><span class="line">tools: Read, Grep, Glob</span><br><span class="line">---</span><br><span class="line">You&#x27;re reviewing code you didn&#x27;t write. Compare the changed files against the spec you&#x27;re given,</span><br><span class="line">check that every requirement is implemented and the listed edge cases have tests,</span><br><span class="line">and report only the gaps that affect correctness. Skip style.</span><br></pre></td></tr></table></figure>
+
+<p>让 Claude 派这个审查者对照 SPEC.md 检查限流器，缺失项就会返回到你的会话中，随后 Claude 就可以着手修复它们。</p>
+<h3 id="控制成本与上下文"><a href="#控制成本与上下文" class="headerlink" title="控制成本与上下文"></a>控制成本与上下文</h3><p>由于当前大多数模型拥有 100 万（1M）token 的窗口，且在填满前会自动压缩，你很少会耗尽上下文。不过，你仍可能为不需要的上下文付费。每次请求都会发送整个对话，因此一个累积了三个无关任务的会话，在第四个任务的每一轮对话中都会重新读取前面那三个任务。缓存热着的时候这部分有折扣，一旦缓存过期就要按全价计费。</p>
+<p>&#x2F;usage 是首先要看的地方。在 Pro、Max、Ultra、Team 和 Enterprise 套餐中，它会按技能、子代理、插件和 MCP 服务器细分你的用量。一旦长上下文或频繁缓存未命中等模式超过你用量的 10%，它还会发出提示。从这里出发，常用的解决办法有：</p>
+<ul>
+<li><p><strong>在不相关的任务之间运行 &#x2F;clear</strong>。它没有任何成本，而且意味着下一个任务不必继续为上一个任务的历史记录买单。&#x2F;clear oauth-migration 可以为你正要离开的会话命名，以便日后回来继续。</p>
+</li>
+<li><p><strong>使用带有聚焦目标的 &#x2F;compact</strong>，例如 &#x2F;compact keep the API changes and the test commands。在长会话中，&#x2F;compact 本身也是一次大请求，因为它需要读取整个对话来进行摘要，在缓存过期后尤其如此。</p>
+</li>
+<li><p><strong>留意后台工作</strong>：&#x2F;loop、每轮结束后的 goal 检查，以及 Claude 自己的子代理，都会在你没有打字的时候持续发送请求。</p>
+</li>
+</ul>
+<p>提示词缓存（prompt cache）在订阅制下大约保留 1 小时，在 API 密钥、云提供商或按量额度下保留 5 分钟。除非你更改设置，否则子代理的缓存为 5 分钟。</p>
+<p>在 1 小时缓存下，超过约 20 万（200K）token 且处于空闲状态的会话会在缓存过期前不久被自动压缩，这样你吃过午饭回来后就能从摘要继续。如果你根本不需要历史记录，开启一个新会话依然更省钱。</p>
+<hr>
+<h2 id="引导会话方向"><a href="#引导会话方向" class="headerlink" title="引导会话方向"></a>引导会话方向</h2><blockquote>
+<p>盯住最初一分钟，一旦 Claude 跑偏立刻按 Esc，连续两次纠正失败后运行 &#x2F;clear 并重写一个更好的提示词，而不是尝试第三次纠正。</p>
+</blockquote>
+<p>再多配置也无法替代在最初一分钟紧盯进度、并在 Claude 走向你不想要的方向时及时介入。用于掌控方向的快捷键和命令只有寥寥几个，但非常值得牢记：</p>
+<ul>
+<li><p><strong>Esc</strong>：在操作中途叫停 Claude，并保留到该时间点为止的所有内容，让你可以重新引导方向而不会丢失工作。</p>
+</li>
+<li><p><strong>&#x2F;rewind（或在空提示词框连按两次 Esc）</strong>：打开回退菜单，你可以将代码、对话或两者同时回滚到更早的某一条提示词。这让你可以低风险地先尝试更大胆的方案，如果不合适再回退。当部分对话变得陈旧过时，同一个菜单还可以对这部分对话进行摘要。</p>
+</li>
+<li><p><strong>&#x2F;clear</strong>：重新开始。如果你针对同一件事已经纠正了两次但仍然不对，第三次纠正通常只是给一个已经包含两次失败尝试的对话继续添砖加瓦，让 Claude 不断重读错误历史。几乎每次都是 &#x2F;clear 加上一条融合了你刚才学到经验的新提示词效果更好。</p>
+</li>
+</ul>
+<p>检查点（Checkpoints）覆盖 Claude 在主对话中用自身文件工具编辑过的文件，因此仅由 Bash 命令修改的文件不会被恢复。它们与 git 协同工作，而不是替代 git。</p>
+<p>还有两个小技巧：&#x2F;btw 可以回答一个快速问题，而不会向对话历史中添加任何内容。对于跨越多天的工作，在会话中使用 &#x2F;rename oauth-migration 给它命名，之后就可以在 shell 中使用 claude –resume oauth-migration 恢复该会话（包含检查点）。claude –continue 则恢复最近一次会话。</p>
+<hr>
+<h2 id="让-Claude-在你不在时自行运行"><a href="#让-Claude-在你不在时自行运行" class="headerlink" title="让 Claude 在你不在时自行运行"></a>让 Claude 在你不在时自行运行</h2><blockquote>
+<p>在无人值守的运行开始之前，确保它知道“完成”是什么样子、能够自行检查工作，且只能触碰它应该触碰的东西。给它设置轮次或消费上限，并在最后由人来批准结果。</p>
+</blockquote>
+<p>当你不在场及时拦截错误时，本页提到的每一件事都会变得更重要。你在场盯着时，Claude 漏掉某段上下文不是什么大问题：一两条消息内你就能发现并告诉它。但在你睡前启动的运行中，没人告诉它，到了第二天早上你就会发现它整晚都在基于错误的假设构建东西。</p>
+<p>在让一项任务独自运行之前，很值得针对该具体任务过一遍这五个问题：</p>
+<ol>
+<li><p><strong>它知道“完成”是什么样子吗？</strong> 一个 goal 条件、一份规格文件，或者一个它必须修绿的失败测试。</p>
+</li>
+<li><p><strong>它能检查自己的工作吗？</strong> 测试套件、Stop hook、某种审查步骤。</p>
+</li>
+<li><p><strong>它被允许触碰什么？</strong> 权限规则、dontAsk、沙盒、一个 worktree、唯一允许推送的分支。</p>
+</li>
+<li><p><strong>什么能让它停下来？</strong> –max-turns、–max-budget-usd、消费限额。</p>
+</li>
+<li><p><strong>结果去向哪里，谁来签字批准？</strong> 一个 PR、一条评论或一份总结，然后由真人批准合并、部署或任何无法撤销的操作。</p>
+</li>
+</ol>
+<p>一旦启动，Claude 会自行完成漫长的任务。留给你的部分是启动它、定义这次的“完成”意味着什么，以及在最后批准合并。</p>
+<h3 id="从脚本运行-Claude"><a href="#从脚本运行-Claude" class="headerlink" title="从脚本运行 Claude"></a>从脚本运行 Claude</h3><p>claude -p “prompt” 运行一次后退出，这就是 Claude Code 进入 CI 任务、git hooks 和 shell 循环的方式。</p>
+<p>在脚本中，你几乎总是需要多加几个参数：</p>
+<ul>
+<li><p><strong>–bare</strong>：跳过仓库和主目录中的 hooks、技能、MCP 服务器和 CLAUDE.md 文件。请设置 ANTHROPIC_API_KEY、在 –settings 文件中传入 apiKeyHelper，或使用你的云提供商凭证，因为 bare 模式不使用你的 claude.ai 登录态。</p>
+</li>
+<li><p><strong>–append-system-prompt、–mcp-config 和 –settings</strong>：显式传入此次运行确实需要的内容。通过 –settings 传入的 hooks 在 –bare 下不会运行，因此需要 hooks 的运行请勿使用 –bare。</p>
+</li>
+<li><p><strong>–allowedTools</strong>：预先批准它使用的工具，配合 –permission-mode dontAsk 拒绝大多数原本会弹出询问的其他调用。</p>
+</li>
+<li><p><strong>–output-format json</strong>：给你一个供解析的单一结果对象；stream-json 配合 –verbose 会在事件发生时流式输出。</p>
+</li>
+</ul>
+<p>组合起来就像这样：</p>
+<p>Bash</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">for file in $(cat files.txt); do</span><br><span class="line">  claude --bare -p &quot;Migrate $file to the new logger API and commit. Reply OK or FAIL.&quot; \</span><br><span class="line">    --allowedTools &quot;Read,Edit,Bash(git add *),Bash(git commit *)&quot; \</span><br><span class="line">    --permission-mode dontAsk \</span><br><span class="line">    --max-turns 20</span><br><span class="line">done</span><br></pre></td></tr></table></figure>
+
+<p>一次运行结束时，Claude 会回复 OK 或 FAIL，而达到轮次上限的运行则会报错退出。先拿三个文件试跑一下，看看哪里会出问题，修正提示词后再跑其余的。</p>
+<p>如果你传入 –permission-mode auto，auto 模式也可以配合 -p 使用。在非交互式运行中，分类器的拦截会拒绝那单次操作，然后 Claude 继续执行，连续拦截不会像在终端里那样暂停运行。在依赖它之前，请先阅读该模式下阈值是如何生效的。</p>
+<h3 id="按计划或事件启动运行"><a href="#按计划或事件启动运行" class="headerlink" title="按计划或事件启动运行"></a>按计划或事件启动运行</h3><p>一旦运行启动，Claude 就能自行处理剩下的事。它唯一做不到的是自己决定何时开始，因此必须由某个东西来触发：你、定时器，或诸如 CI 检查失败、新 PR 等事件。</p>
+<p>在已打开的会话内部，可以使用 &#x2F;loop，它会按时间间隔重复执行一条提示词：</p>
+<p>Text</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/loop 15m check CI on this branch, and if it&#x27;s red pull the failing job&#x27;s log, fix it and push</span><br></pre></td></tr></table></figure>
+
+<p>每次运行都是同一会话中的又一轮对话，因此不要让它在很长的对话中一直跑下去。对于需要在你合上笔记本电脑时运行的事情，&#x2F;schedule 可以设置一个按定时器运行的云端定时任务（cloud scheduled task）。它需要 claude.ai 登录态而不是 API 密钥。你可以通过让 Claude 来添加 GitHub 事件触发器，或者在 claude.ai&#x2F;code&#x2F;routines 添加 API 触发器。</p>
+<p>在放任云端定时任务运行之前，请用该任务无法绕过的 GitHub 分支规则保护 main 分支。并在完全信任任何新任务无人值守运行之前，先盯看它的前几次运行。</p>
+<h3 id="并行运行会话"><a href="#并行运行会话" class="headerlink" title="并行运行会话"></a>并行运行会话</h3><p>当你同时有多个独立工作在推进时，为每个工作分配各自的代码检出（checkout），这样编辑就不会冲突。claude -w feature-auth 会在一个新的 worktree 中启动会话；桌面应用可以并排运行多个这样的会话；云端会话则在云端而非你本机上运行它们。</p>
+<p>worktree 是一个全新的检出目录，这意味着像 .env 这样被 gitignore 忽略的文件不会在里面，依赖也没有安装。对于前者，把你需要的 gitignore 文件列在仓库根目录的 .worktreeinclude 中（语法与 .gitignore 相同），Claude Code 就会把它们复制到它创建的每一个 worktree 中：</p>
+<p>Text</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">.worktreeinclude</span><br><span class="line">.env</span><br><span class="line">.env.local</span><br><span class="line">config/dev-credentials.json</span><br></pre></td></tr></table></figure>
+
+<p>里面只放小文件：它是复制而不是链接，因此把 node_modules 放进去意味着每个 worktree 都要完整复制一份。对于大型目录，可以使用 worktree.symlinkDirectories 设置，或者把安装命令保留在 CLAUDE.md 中，让 Claude 每次在新检出目录中启动时自行运行它。</p>
+<p>这些清理工作你很少需要自己动手：</p>
+<ul>
+<li><p>当你退出一个未命名的 worktree 会话时，如果 git status 是干净的且没有新提交，Claude Code 可以移除它用 git 创建的 worktree。否则，或者如果你用 -n 或 &#x2F;rename 命名了会话，Claude Code 会先询问你。</p>
+</li>
+<li><p>遗留下来的子代理和后台会话 worktree，一旦超过 cleanupPeriodDays 且里面没有工作成果，就会被自动移除。</p>
+</li>
+<li><p>通过 claude -p –worktree 运行的会话需要你自己清理，因为它在退出时不会询问。使用 git worktree remove <path> 移除它们；如果 git 因 worktree 被锁定而拒绝，请先运行 git worktree unlock <path>。</p>
+</li>
+</ul>
+<p>对于跨越多文件的大型机械性修改，&#x2F;batch migrate every handler to the v2 response helpers 会将工作拆分为 5 到 30 个单元并向你展示计划。一旦你批准，每个单元都会获得自己的 worktree，并打开一个 PR 或报告处理结果。在你的 shell 中，claude agents（仍处于研究预览阶段）为你提供一个界面，统一查看本机后台运行的所有内容。</p>
+<p>开启第二个会话也是你能得到的最简单的独立审查者。一个会话编写限流器，另一个会话在不曾目睹编写过程的情况下审查 @src&#x2F;middleware&#x2F;rateLimiter.ts，然后你把发现的问题粘贴回第一个会话。这与 &#x2F;code-review 的思路相同，只不过由你来传递消息。</p>
+<hr>
+<h2 id="你可以停止的做法"><a href="#你可以停止的做法" class="headerlink" title="你可以停止的做法"></a>你可以停止的做法</h2><p>以下每一条在刚写出来时都是好建议。其中大多数是为了弥补模型当时还无法可靠做到的事而采取的变通办法，而如今模型已经追上来了。如果其中几条依然是你的习惯，下面是为什么可以放心放弃它们的原因：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>过时的建议</td>
+<td>为什么不再需要</td>
+</tr>
+<tr>
+<td><strong>上下文窗口是你的主要瓶颈，要积极地手动管理它</strong></td>
+<td>当前大多数模型拥有 1M token 的窗口且会自动压缩，很少会用完。在任务之间使用 &#x2F;clear 依然值得去做，因为聚焦的上下文能让你获得更好的回答并降低成本。</td>
+</tr>
+<tr>
+<td><strong>对 Claude 总是漏掉的指令加上 IMPORTANT 或全大写</strong></td>
+<td>旧模型有时需要这种强调。当前模型能够遵循平实措辞的指令，堆砌强调反而多半会导致 Claude 过度应用该规则。如果是不能妥协的规则，把它变成 hook 或拒绝规则；如果这一行是在长文件里被淹没了，那说明文件需要精简。</td>
+</tr>
+<tr>
+<td><strong>使用子代理来保护上下文窗口</strong></td>
+<td>耗尽上下文已不再是主要问题。子代理对于并行工作、隔离嘈杂输出和独立审查依然非常有用，但每项都会消耗额外的 token。</td>
+</tr>
+<tr>
+<td><strong>为了更好的答案而委派给子代理</strong></td>
+<td>把同一个任务交给子代理并不会让答案变得更好。请一个全新的审查者确实有帮助，因为它没看过你的推理过程，但这与委派任务是两回事。</td>
+</tr>
+<tr>
+<td><strong>在提示词里写 think hard、think harder、be thorough</strong></td>
+<td>思考强度（Effort）才是控制这个的开关。那些短语只是普通提示词文本，只能在当前 effort 设置范围内轻微推动 Claude，而不是能提高 effort 的关键词。ultrathink 依然有效：它会在不改动 effort 设置的前提下，仅在当前这一轮请求更深度的推理。</td>
+</tr>
+<tr>
+<td><strong>告诉 Claude keep going、loop until done、don’t be lazy</strong></td>
+<td>当前模型通常无需嘱咐就会把商定好的任务做完，这类话更有可能导致过度工作，而不是解决停滞问题。给 Claude 一个可通过的检查项则不同，依然值得一做。如果某次运行确实半途停下了，说一句 continue 即可；对于无人看管的运行，使用 &#x2F;goal 或 Stop hook 来强制完成。</td>
+</tr>
+<tr>
+<td><strong>在 CLAUDE.md 中描述你的架构和文件布局</strong></td>
+<td>Claude 会自己读取仓库。只写下仓库里没有的东西。</td>
+</tr>
+</tbody></table>
+<p>如果本页中的其他任何建议将来开始让你觉得像是在做无用功，那很可能意味着它也该被放进这张表里了。</p>
+<hr>
+<h2 id="相关资源"><a href="#相关资源" class="headerlink" title="相关资源"></a>相关资源</h2><ul>
+<li><p><strong>Claude Code 的工作原理</strong>：循环机制、工具以及启动时加载的内容</p>
+</li>
+<li><p><strong>探索上下文窗口</strong>：会话中什么在占用空间以及何时加载</p>
+</li>
+<li><p><strong>扩展 Claude Code</strong>：技能（skills）、hooks、MCP、子代理和插件之间的选择</p>
+</li>
+<li><p><strong>选择权限模式</strong>与<strong>配置权限</strong></p>
+</li>
+<li><p><strong>高效管理成本</strong></p>
+</li>
+<li><p><strong>以编程方式运行 Claude Code</strong>与<strong>使用云端定时任务自动化工作</strong></p>
+</li>
+<li><p><strong>致团队负责人和管理员</strong>：为你的组织设置 Claude Code</p>
+</li>
+</ul>
+
+    </div>
+    <footer class="article-footer">
+        <a class="article-category-link" href="/categories/VibeCoding/" title="VibeCoding" data-aos="zoom-in">VibeCoding</a>
+
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/VibeCoding/" rel="tag" title="VibeCoding">VibeCoding</a></li></ul>
+
+    </footer>
+  </div>
+    <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
+      <div class="article-nav-link-wrap right">
+            <img data-src="/images/banner.webp" data-sizes="auto" alt="SpringBoot Starter" class="lazyload">
+        <a href="/2026/12/14/SpringBoot%20Starter/" aria-label="后一篇: SpringBoot Starter" title="后一篇: SpringBoot Starter"></a>
+        <div class="article-nav-caption">后一篇</div>
+        <h3 class="article-nav-title">
+            SpringBoot Starter
+        </h3>
+      </div>
+  </nav>
+
+</article>
+
+
+</section>
+        </div>
+        <footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    <div>
+      <span class="icon-copyright"></span>
+        2026
+        <span class="footer-info-sep rotate"></span>
+      Kenja
+    </div>
+      <div>
+        <span class="icon-brush"></span>
+        33.6k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        02:18
+      </div>
+      <div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv">总访问量&nbsp;<span id="busuanzi_value_site_pv"></span></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv">总访客量&nbsp;<span id="busuanzi_value_site_uv"></span></span>
+      </div>
+  </div>
+</footer>
+
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div>
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap">
+      <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Claude-Code-%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="toc-number">1.</span> <span class="toc-text">Claude Code 最佳实践</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A1%AE%E5%AE%9A%E6%80%A7%E4%B8%8E%E9%9D%9E%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%8C%87%E4%BB%A4"><span class="toc-number">1.1.</span> <span class="toc-text">确定性与非确定性指令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%91%8A%E8%AF%89-Claude-%E5%AE%83%E7%9C%8B%E4%B8%8D%E5%88%B0%E7%9A%84%E4%BF%A1%E6%81%AF"><span class="toc-number">1.2.</span> <span class="toc-text">告诉 Claude 它看不到的信息</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%99%E5%87%BA%E5%85%B7%E4%BD%93%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-number">1.2.1.</span> <span class="toc-text">写出具体的提示词</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E5%92%8C-Claude-%E5%A4%B4%E8%84%91%E9%A3%8E%E6%9A%B4"><span class="toc-number">1.2.2.</span> <span class="toc-text">先和 Claude 头脑风暴</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%9D%E6%8C%81-CLAUDE-md-%E7%AE%80%E7%9F%AD"><span class="toc-number">1.2.3.</span> <span class="toc-text">保持 CLAUDE.md 简短</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%86%E8%A7%84%E5%88%99%E9%99%90%E5%AE%9A%E5%9C%A8%E4%BB%A3%E7%A0%81%E5%BA%93%E7%9A%84%E6%9F%90%E4%B8%80%E9%83%A8%E5%88%86"><span class="toc-number">1.2.4.</span> <span class="toc-text">将规则限定在代码库的某一部分</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%86%E5%9B%A2%E9%98%9F%E6%B5%81%E7%A8%8B%E6%94%BE%E5%85%A5%E6%8A%80%E8%83%BD%EF%BC%88Skills%EF%BC%89%E4%B8%AD"><span class="toc-number">1.2.5.</span> <span class="toc-text">将团队流程放入技能（Skills）中</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%9E%E6%8E%A5-Claude-%E6%89%80%E9%9C%80%E7%9A%84%E5%B7%A5%E5%85%B7"><span class="toc-number">1.2.6.</span> <span class="toc-text">连接 Claude 所需的工具</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%99-Claude-%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%9A%84%E6%A3%80%E6%9F%A5%E9%A1%B9"><span class="toc-number">1.3.</span> <span class="toc-text">给 Claude 一个可运行的检查项</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B9%E6%8D%AE%E4%BD%A0%E7%9A%84%E8%A7%84%E8%8C%83%E8%BF%9B%E8%A1%8C%E5%AE%A1%E6%9F%A5"><span class="toc-number">1.3.1.</span> <span class="toc-text">根据你的规范进行审查</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8-Stop-hook-%E5%BC%BA%E5%88%B6%E6%89%A7%E8%A1%8C%E6%A3%80%E6%9F%A5"><span class="toc-number">1.3.2.</span> <span class="toc-text">使用 Stop hook 强制执行检查</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%BA%E5%88%B6%E6%89%A7%E8%A1%8C%E4%B8%8D%E8%83%BD%E6%9C%89%E4%BE%8B%E5%A4%96%E7%9A%84%E8%A7%84%E5%88%99"><span class="toc-number">1.4.</span> <span class="toc-text">强制执行不能有例外的规则</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8-hooks-%E5%BC%BA%E5%88%B6%E6%89%A7%E8%A1%8C%E6%AD%A5%E9%AA%A4"><span class="toc-number">1.4.1.</span> <span class="toc-text">使用 hooks 强制执行步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E6%9D%83%E9%99%90%E8%A7%84%E5%88%99%E5%92%8C%E6%B2%99%E7%9B%92%E9%99%90%E5%88%B6%E8%AE%BF%E9%97%AE"><span class="toc-number">1.4.2.</span> <span class="toc-text">使用权限规则和沙盒限制访问</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%89%E6%8B%A9%E8%A7%84%E5%88%99%E7%9A%84%E9%80%82%E7%94%A8%E5%AF%B9%E8%B1%A1"><span class="toc-number">1.4.3.</span> <span class="toc-text">选择规则的适用对象</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%94%B9%E9%BB%98%E8%AE%A4%E8%AE%BE%E7%BD%AE"><span class="toc-number">1.5.</span> <span class="toc-text">更改默认设置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9B%B4%E6%94%B9%E6%9D%83%E9%99%90%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.5.1.</span> <span class="toc-text">更改权限模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9B%B4%E6%94%B9%E6%A8%A1%E5%9E%8B%E5%92%8C%E6%80%9D%E8%80%83%E5%BC%BA%E5%BA%A6%EF%BC%88Effort%EF%BC%89"><span class="toc-number">1.5.2.</span> <span class="toc-text">更改模型和思考强度（Effort）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%86%E8%A7%A3%E5%AD%90%E4%BB%A3%E7%90%86%EF%BC%88Subagent%EF%BC%89%E7%9A%84%E6%88%90%E6%9C%AC"><span class="toc-number">1.5.3.</span> <span class="toc-text">了解子代理（Subagent）的成本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A7%E5%88%B6%E6%88%90%E6%9C%AC%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-number">1.5.4.</span> <span class="toc-text">控制成本与上下文</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E5%AF%BC%E4%BC%9A%E8%AF%9D%E6%96%B9%E5%90%91"><span class="toc-number">1.6.</span> <span class="toc-text">引导会话方向</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%A9-Claude-%E5%9C%A8%E4%BD%A0%E4%B8%8D%E5%9C%A8%E6%97%B6%E8%87%AA%E8%A1%8C%E8%BF%90%E8%A1%8C"><span class="toc-number">1.7.</span> <span class="toc-text">让 Claude 在你不在时自行运行</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%8E%E8%84%9A%E6%9C%AC%E8%BF%90%E8%A1%8C-Claude"><span class="toc-number">1.7.1.</span> <span class="toc-text">从脚本运行 Claude</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%89%E8%AE%A1%E5%88%92%E6%88%96%E4%BA%8B%E4%BB%B6%E5%90%AF%E5%8A%A8%E8%BF%90%E8%A1%8C"><span class="toc-number">1.7.2.</span> <span class="toc-text">按计划或事件启动运行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B6%E8%A1%8C%E8%BF%90%E8%A1%8C%E4%BC%9A%E8%AF%9D"><span class="toc-number">1.7.3.</span> <span class="toc-text">并行运行会话</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%A0%E5%8F%AF%E4%BB%A5%E5%81%9C%E6%AD%A2%E7%9A%84%E5%81%9A%E6%B3%95"><span class="toc-number">1.8.</span> <span class="toc-text">你可以停止的做法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E5%85%B3%E8%B5%84%E6%BA%90"><span class="toc-number">1.9.</span> <span class="toc-text">相关资源</span></a></li></ol></li></ol>
+</div>
+</div>
+      <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/%E8%BF%A6%E6%91%A9.jpg" data-sizes="auto" alt="Kenja" class="lazyload">
+  <div class="sidebar-author-name">Kenja</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">13</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">7</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">14</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/kenjayukari itemprop="url" target="_blank" aria-label="github" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/ itemprop="url" target="_blank" aria-label="bilibili" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-pixiv sidebar-social-icon">
+      <a href=https://www.pixiv.net/users/119815951 itemprop="url" target="_blank" aria-label="pixiv" rel="noopener nofollow noreferrer"></a>
+    </div>
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+</div>
+</div>
+  </div>
+    <div class="sidebar-btn-wrapper">
+      <div class="sidebar-toc-btn current"></div>
+      <div class="sidebar-common-btn"></div>
+    </div>
+</nav>
+
+    </div>
+    
+<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+  
+<script src="/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 700,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+
+
+  <script>
+    var setupFirework = () => {
+      if (!false || !window.matchMedia('(max-width: 768px)').matches) {
+        window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'));
+      }
+    }
+  </script>
+  
+<script src="https://npm.webcache.cn/mouse-firework@0.2.0/dist/index.umd.js" integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8+pUoWX8n1rgq282T" crossorigin="anonymous" onload="setupFirework()" defer></script>
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+      
+      
+      <script data-pjax>
+        window.REIMU_POST = {
+          author: "Kenja",
+          title: "Claude Code 最佳实践",
+          url: "http://example.com/2026/12/19/Claude%20Code%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/",
+          excerpt: "",
+          description: "",
+          stripContent: " 出处：Best practices for Claude Code - Claude Code Docs 对该文档仅做了翻译    Claude Code 最佳实践 让 Claude Code 发挥更大作用：告诉 Claude 它看不到的信息、给它可运行的检查项，并强制执行不可破例的规则。  Claude Code 的设计理念是，在大多数情况下，你在新会话中输入的第一个普通提示词无需任何额外配置就能把事情做对。 例如：  为了让命令无需你逐一批准即可运行，新的终端和 VS Code 会话默认以",
+          date: "Sat Dec 19 2026 00:00:00 GMT+0800",
+          updated: "Sat Dec 19 2026 09:13:50 GMT+0800",
+          cover: "/images/banner.webp",
+        };
+      </script>
+        
+<script src="/js/insert_highlight.js" data-pjax></script>
+
+      
+<script src="/js/tabs.js" data-pjax defer></script>
+
+      <script type="module" data-pjax>
+        (async () => {
+          const PhotoSwipeLightbox = (await safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js", "sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/")).default;
+          const initPswp = (gallery, children) => {
+            if (_$$(`${gallery} ${children}`).length > 0) {
+              new PhotoSwipeLightbox({
+                gallery,
+                children,
+                pswpModule: () => safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s")
+              }).init();
+            }
+          }
+          const pswp = () => {
+            initPswp('.article-entry', 'a.article-gallery-item');
+            initPswp('.article-gallery', 'a.article-gallery-item');
+          }
+          pswp();
+        })();
+      </script>
+        
+
+
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.12.6' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+  
+<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+  </body>
+  </html>
